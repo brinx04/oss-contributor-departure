@@ -1,74 +1,32 @@
-# Silent Burnout Detector  
-### An Ethical Early-Warning System for Developer Burnout Risk
+# Contributor departure (formerly Silent Burnout Detector)
 
-Silent Burnout Detector is a machine learning project that identifies **early signals of developer burnout risk** using **aggregate behavioral patterns**, not invasive monitoring.
+**The original results are withdrawn.** The first version simulated developers, labelled them
+"at risk" with five threshold rules, then trained models on the same columns the rules used. The
+models only relearned the rules, so their scores said nothing about burnout or about real people.
 
-The goal is **early awareness and support**, not judgment or diagnosis.
+You can check this yourself with [uv](https://docs.astral.sh/uv/) installed:
 
-> This system estimates *risk*, not mental health conditions.
+```
+uv sync
+uv run python scripts/audit_v1.py
+```
 
----
+The original code is kept at the
+[`v1-rule-labels`](https://github.com/brinx04/silent-burnout-detector/tree/v1-rule-labels) tag.
 
-## Why This Project Exists
+## What replaces it
 
-Burnout in software teams is often:
-- Detected too late
-- Addressed only after performance drops
-- Discussed informally, without data support
+A rebuild is in progress. It asks a question that public data can answer: will a currently active
+open-source contributor make no commits to a project in the next 90 days? There are no results yet.
+[docs/PLAN.md](docs/PLAN.md) has the evidence, the plan and the current status.
 
-Most existing tools focus on **output metrics**, not **well-being signals**.
+## Ethics
 
-This project explores how **non-intrusive behavioral data** can be used responsibly to surface *early warning signs*, enabling timely and human-centered intervention.
+- **Do not use this to judge, rank or monitor employees or volunteers.**
+- Stopping commits is not burnout. People change jobs, email addresses, projects and priorities.
+- Raw histories contain names and email addresses. They stay on your machine and out of this
+  repository. Published results are for groups only, and no command scores a named person.
 
----
+## Licence
 
-## Core Principles
-
-- **Privacy-first**:  
-  No message content, code content, or personal data is analyzed.
-
-- **Risk, not diagnosis**:  
-  Outputs are probabilities, not medical or psychological conclusions.
-
-- **Explainability over opacity**:  
-  Every prediction can be explained in human terms.
-
-- **Decision support, not surveillance**:  
-  The system is meant to inform conversations, not evaluate individuals.
-
----
-
-## What the System Does
-
-1. Collects (simulated) developer activity data  
-2. Engineers weekly behavioral features  
-3. Generates burnout risk labels using cumulative signals  
-4. Trains ML models to estimate risk probability  
-5. Explains *why* a developer is flagged  
-6. Validates logic through exploratory analysis
-
----
-
-## Behavioral Signals Used
-
-### Work Patterns (GitHub-like data)
-- Average weekly commits
-- Irregularity in commit activity
-- Late-night commit percentage
-
-### Communication Patterns
-- Messages sent per day
-- Average response time
-- Silent days (no communication)
-
-### Workflow Friction
-- Issue reopen rate
-- Pull request merge delays
-
-These are **behavioral proxies**, not performance judgments.
-
----
-
-## Project Structure
-
- 
+MIT, see [LICENSE](LICENSE).
