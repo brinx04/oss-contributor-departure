@@ -8,7 +8,8 @@ applies it, and its output is committed as `projects.json`.
    created before 2018 with more than 5,000 stars, most stars first. Archived ones are allowed.
 2. Skip forks, and skip django, scikit-learn, home-assistant and cargo, whose results were seen
    during the feasibility test.
-3. Keep the first four per language with 5,000 to 80,000 commits on the default branch.
+3. Keep the first four per language with 5,000 to 80,000 commits on the default branch
+   and at least 30 tags.
 4. Order those four by the SHA-256 of their name. The first two are for development, the last two
    are the holdout, which is not scored until the final evaluation.
 
@@ -16,4 +17,9 @@ applies it, and its output is committed as `projects.json`.
 labels end by 1 Jul 2024. Everything later is the test period.
 
 **Trade-off:** today's stars favour projects that survived, so results do not describe small or
-failing projects. The commit limits remove tutorials and lists, and keep downloads small.
+failing projects. The commit limits keep downloads small.
+
+**Amendment, 25 Dec 2026:** the first version of rule 3 had no tag requirement and selected link
+lists such as `awesome-go`. Tags mark software releases, so 30 were required and the rule re-run.
+This used repository metadata only, before any selected history was downloaded. The first selection
+is in the commit before this one. `SecLists` still passes; it was kept rather than tuning the rule by hand.
