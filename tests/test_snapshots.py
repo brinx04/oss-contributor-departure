@@ -6,11 +6,12 @@ from contributor_departure.history import Events
 from contributor_departure.snapshots import (
     FEATURES,
     HORIZON,
+    build_snapshots,
     build_snapshots_loop,
     snapshot_days,
 )
 
-BUILDERS = [build_snapshots_loop]
+BUILDERS = [build_snapshots_loop, build_snapshots]
 
 
 def events(*pairs) -> Events:
@@ -86,3 +87,19 @@ def test_every_snapshot_has_a_fully_observed_outcome():
     assert days[-1] + HORIZON == 1000
     assert days[0] >= 100
     assert set(np.diff(days)) == {28}
+
+
+def test_a_window_of_26_weeks_never_holds_27(build):
+    """Commits exactly on each week boundary, including the first instant of the window."""
+    t = 400.0
+    weekly = [(0, t - 7 * week) for week in range(1, 27)] + [(0, t - 0.5)]
+    assert build(events(*weekly), np.array([t]))["active_weeks_182"].item() == 26
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_fast_builder_matches_the_loop(seed):
+    data = random_events(seed, people=40)
+    days = np.arange(100.0, 1400.0, 28)
+    pd.testing.assert_frame_equal(
+        build_snapshots(data, days), build_snapshots_loop(data, days), check_dtype=False
+    )
