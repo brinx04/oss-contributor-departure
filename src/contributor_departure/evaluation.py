@@ -25,8 +25,10 @@ def split_by_time(table: pd.DataFrame, train_end: float, validation_end: float) 
 
 def flag_top(table: pd.DataFrame, score: np.ndarray, rate: float = ALERT_RATE) -> np.ndarray:
     """Flag the highest-scoring share of people at each snapshot day."""
-    rank = pd.Series(score, index=table.index).groupby(table["day"]).rank(
-        method="first", ascending=False
+    rank = (
+        pd.Series(score, index=table.index)
+        .groupby(table["day"])
+        .rank(method="first", ascending=False)
     )
     size = table.groupby("day")["day"].transform("size")
     return (rank <= np.round(size * rate)).to_numpy()
@@ -46,7 +48,10 @@ def point_metrics(table: pd.DataFrame, score: np.ndarray) -> dict[str, float]:
 
 
 def bootstrap(
-    table: pd.DataFrame, scores: dict[str, np.ndarray], cluster: pd.Series, samples: int | None = None
+    table: pd.DataFrame,
+    scores: dict[str, np.ndarray],
+    cluster: pd.Series,
+    samples: int | None = None,
 ) -> pd.DataFrame:
     """Average precision and alert precision/recall for each method, resampling whole clusters.
 

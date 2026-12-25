@@ -1,0 +1,640 @@
+{
+  "chosen": "logistic regression",
+  "training_snapshots": 22733,
+  "unseen_projects": {
+    "snapshots": 4621,
+    "people": 558,
+    "projects": 16,
+    "departure_rate": 0.10538844405972733,
+    "methods": {
+      "days since last commit": {
+        "average_precision": 0.1967391673055201,
+        "roc_auc": 0.6989424604298108,
+        "alert_rate": 0.09997835966241074,
+        "precision": 0.23160173160173161,
+        "recall": 0.21971252566735114,
+        "false_alarms_per_100_people_per_snapshot": 7.6823198441895695,
+        "average_precision_95_by_projects": [
+          0.18387078035131235,
+          0.23087481860060927
+        ],
+        "precision_95_by_projects": [
+          0.21039503829023679,
+          0.2663335984944025
+        ],
+        "recall_95_by_projects": [
+          0.1862414409151428,
+          0.2834925124337323
+        ],
+        "gain_over_recency_95_by_projects": [
+          0.0,
+          0.0
+        ],
+        "gain_over_few_weeks_95_by_projects": [
+          -0.19510980211905973,
+          -0.12631367120098974
+        ],
+        "average_precision_95_by_people": [
+          0.170885425718694,
+          0.23112618790478284
+        ],
+        "precision_95_by_people": [
+          0.18684167003170293,
+          0.2752473076609284
+        ],
+        "recall_95_by_people": [
+          0.18162791126179245,
+          0.25979585056904647
+        ],
+        "gain_over_recency_95_by_people": [
+          0.0,
+          0.0
+        ],
+        "gain_over_few_weeks_95_by_people": [
+          -0.1980675892922331,
+          -0.12389237980540031
+        ]
+      },
+      "fewest active weeks": {
+        "average_precision": 0.3559596151220396,
+        "roc_auc": 0.8293864969119705,
+        "alert_rate": 0.09997835966241074,
+        "precision": 0.4090909090909091,
+        "recall": 0.38809034907597534,
+        "false_alarms_per_100_people_per_snapshot": 5.9078121618697255,
+        "average_precision_95_by_projects": [
+          0.32296645445234423,
+          0.4091376168313657
+        ],
+        "precision_95_by_projects": [
+          0.3658501742160279,
+          0.47059233164017694
+        ],
+        "recall_95_by_projects": [
+          0.35091476359445606,
+          0.4468696079885699
+        ],
+        "gain_over_recency_95_by_projects": [
+          0.1263136712009897,
+          0.19510980211905973
+        ],
+        "gain_over_few_weeks_95_by_projects": [
+          0.0,
+          0.0
+        ],
+        "average_precision_95_by_people": [
+          0.31556799308820216,
+          0.40399466455286115
+        ],
+        "precision_95_by_people": [
+          0.3623135011441648,
+          0.46001315789473685
+        ],
+        "recall_95_by_people": [
+          0.3449571739235881,
+          0.4326018223135078
+        ],
+        "gain_over_recency_95_by_people": [
+          0.12389237980540031,
+          0.19806758929223306
+        ],
+        "gain_over_few_weeks_95_by_people": [
+          0.0,
+          0.0
+        ]
+      },
+      "logistic regression": {
+        "average_precision": 0.3787643440558417,
+        "roc_auc": 0.8466565139689002,
+        "alert_rate": 0.09997835966241074,
+        "precision": 0.45021645021645024,
+        "recall": 0.4271047227926078,
+        "false_alarms_per_100_people_per_snapshot": 5.496645747673664,
+        "average_precision_95_by_projects": [
+          0.3337494820376919,
+          0.45524522451808724
+        ],
+        "precision_95_by_projects": [
+          0.39725300954753007,
+          0.5304514250052008
+        ],
+        "recall_95_by_projects": [
+          0.38327923703656014,
+          0.4813847698324723
+        ],
+        "gain_over_recency_95_by_projects": [
+          0.13886534823274702,
+          0.23918049214504977
+        ],
+        "gain_over_few_weeks_95_by_projects": [
+          -0.008032533553148941,
+          0.06475193549544896
+        ],
+        "average_precision_95_by_people": [
+          0.3413419605910368,
+          0.4246064008434491
+        ],
+        "precision_95_by_people": [
+          0.4050078768395302,
+          0.4977850329850143
+        ],
+        "recall_95_by_people": [
+          0.3806630486078339,
+          0.4745479556384672
+        ],
+        "gain_over_recency_95_by_people": [
+          0.14880014412289366,
+          0.22307465720373792
+        ],
+        "gain_over_few_weeks_95_by_people": [
+          -0.0032744215001009364,
+          0.04926195828351849
+        ]
+      },
+      "boosted trees": {
+        "average_precision": 0.3775953238823863,
+        "roc_auc": 0.8466622261031621,
+        "alert_rate": 0.09997835966241074,
+        "precision": 0.4329004329004329,
+        "recall": 0.4106776180698152,
+        "false_alarms_per_100_people_per_snapshot": 5.669768448387795,
+        "average_precision_95_by_projects": [
+          0.33146397077891576,
+          0.453745411995202
+        ],
+        "precision_95_by_projects": [
+          0.38094929681717243,
+          0.5055611753371869
+        ],
+        "recall_95_by_projects": [
+          0.37535253933979146,
+          0.4534209515271819
+        ],
+        "gain_over_recency_95_by_projects": [
+          0.13927188944850144,
+          0.23715553424480437
+        ],
+        "gain_over_few_weeks_95_by_projects": [
+          -0.004430358371627643,
+          0.0628916268671763
+        ],
+        "average_precision_95_by_people": [
+          0.33846156352164003,
+          0.42333345005670076
+        ],
+        "precision_95_by_people": [
+          0.38818250519554126,
+          0.4836621720526968
+        ],
+        "recall_95_by_people": [
+          0.3616063698206555,
+          0.46031833438221104
+        ],
+        "gain_over_recency_95_by_people": [
+          0.14521373707639199,
+          0.2228203822415174
+        ],
+        "gain_over_few_weeks_95_by_people": [
+          -0.007594770352440628,
+          0.05047892582796534
+        ]
+      }
+    },
+    "trees_minus_logistic_95_by_projects": [
+      -0.015731569035900034,
+      0.01738430839068865
+    ],
+    "warning": {
+      "days since last commit": {
+        "median_days_before_90_day_rule": 64.72978009259168,
+        "departures_with_an_earlier_snapshot": 184,
+        "flagged_a_snapshot_earlier_if_departed": 0.15217391304347827,
+        "flagged_a_snapshot_earlier_if_stayed": 0.06769329483477703
+      },
+      "fewest active weeks": {
+        "median_days_before_90_day_rule": 75.44263888888963,
+        "departures_with_an_earlier_snapshot": 184,
+        "flagged_a_snapshot_earlier_if_departed": 0.18478260869565216,
+        "flagged_a_snapshot_earlier_if_stayed": 0.03785691369906962
+      },
+      "logistic regression": {
+        "median_days_before_90_day_rule": 74.77647569444343,
+        "departures_with_an_earlier_snapshot": 184,
+        "flagged_a_snapshot_earlier_if_departed": 0.1956521739130435,
+        "flagged_a_snapshot_earlier_if_stayed": 0.030478023740776388
+      },
+      "boosted trees": {
+        "median_days_before_90_day_rule": 74.99539930555511,
+        "departures_with_an_earlier_snapshot": 184,
+        "flagged_a_snapshot_earlier_if_departed": 0.20108695652173914,
+        "flagged_a_snapshot_earlier_if_stayed": 0.03368623676612127
+      }
+    },
+    "calibration": [
+      {
+        "predicted": 0.003572172346170347,
+        "observed": 0.004324324324324324
+      },
+      {
+        "predicted": 0.018405765040654793,
+        "observed": 0.0183982683982684
+      },
+      {
+        "predicted": 0.0539011966133738,
+        "observed": 0.05194805194805195
+      },
+      {
+        "predicted": 0.1403133381572289,
+        "observed": 0.11038961038961038
+      },
+      {
+        "predicted": 0.3886505219625564,
+        "observed": 0.341991341991342
+      }
+    ],
+    "groups": [
+      {
+        "group": "tenure under 1 year",
+        "people": 296,
+        "snapshots": 881,
+        "departure_rate": 0.23155505107832008,
+        "average_precision": 0.43235903776652096,
+        "average_precision_few_weeks": 0.4225157325749048
+      },
+      {
+        "group": "tenure 1 to 3 years",
+        "people": 144,
+        "snapshots": 970,
+        "departure_rate": 0.10206185567010309,
+        "average_precision": 0.40379120303553856,
+        "average_precision_few_weeks": 0.348584278155279
+      },
+      {
+        "group": "tenure over 3 years",
+        "people": 224,
+        "snapshots": 2770,
+        "departure_rate": 0.0664259927797834,
+        "average_precision": 0.30139477491294175,
+        "average_precision_few_weeks": 0.30021100703627984
+      },
+      {
+        "group": "project up to 20 people",
+        "people": 69,
+        "snapshots": 612,
+        "departure_rate": 0.08333333333333333,
+        "average_precision": 0.4573278661125155,
+        "average_precision_few_weeks": 0.3644950166013891
+      },
+      {
+        "group": "project 21 to 60 people",
+        "people": 223,
+        "snapshots": 1370,
+        "departure_rate": 0.10291970802919707,
+        "average_precision": 0.4108119091517047,
+        "average_precision_few_weeks": 0.37557084625402454
+      },
+      {
+        "group": "project over 60 people",
+        "people": 399,
+        "snapshots": 2639,
+        "departure_rate": 0.11178476695718075,
+        "average_precision": 0.3560918042682744,
+        "average_precision_few_weeks": 0.3544999252069966
+      }
+    ],
+    "explanations": {
+      "active_weeks_182": 1.3412834985673547,
+      "commits_364": 1.1187648490490973,
+      "commits_28": 0.6613300962702134,
+      "tenure_days": 0.35258079831692024,
+      "commits_91": 0.3076659386344806,
+      "active_weeks_91": 0.2145288636109975,
+      "gap_ratio": 0.15961350495855167,
+      "longest_gap_364": 0.13786271700821712,
+      "days_since_last": 0.12161777185316278,
+      "project_share_91": 0.03624033291588304,
+      "recent_share": 0.0024038353249293113,
+      "project_trend": 0.0022589352451264704,
+      "project_people_91": -0.0013517651121333807,
+      "commits_182": -1.1501707468283775
+    }
+  },
+  "same_projects": {
+    "snapshots": 5600,
+    "people": 802,
+    "projects": 16,
+    "departure_rate": 0.1419642857142857,
+    "methods": {
+      "days since last commit": {
+        "average_precision": 0.26880111417738073,
+        "roc_auc": 0.7138050641692681,
+        "alert_rate": 0.1,
+        "precision": 0.32142857142857145,
+        "recall": 0.22641509433962265,
+        "false_alarms_per_100_people_per_snapshot": 6.785714285714286,
+        "average_precision_95_by_projects": [
+          0.23988740864901353,
+          0.3034623434860904
+        ],
+        "precision_95_by_projects": [
+          0.28667267365661864,
+          0.35775223324382094
+        ],
+        "recall_95_by_projects": [
+          0.19671883960529177,
+          0.2538545150501672
+        ],
+        "gain_over_recency_95_by_projects": [
+          0.0,
+          0.0
+        ],
+        "gain_over_few_weeks_95_by_projects": [
+          -0.1631993165304332,
+          -0.09759705043315456
+        ],
+        "average_precision_95_by_people": [
+          0.2422092700910778,
+          0.29981210681641074
+        ],
+        "precision_95_by_people": [
+          0.2783292253521127,
+          0.36413813235971315
+        ],
+        "recall_95_by_people": [
+          0.1969489634013865,
+          0.2554582085294537
+        ],
+        "gain_over_recency_95_by_people": [
+          0.0,
+          0.0
+        ],
+        "gain_over_few_weeks_95_by_people": [
+          -0.1575382626271445,
+          -0.09442511477124334
+        ]
+      },
+      "fewest active weeks": {
+        "average_precision": 0.39273220367369804,
+        "roc_auc": 0.8150648891681228,
+        "alert_rate": 0.1,
+        "precision": 0.45,
+        "recall": 0.3169811320754717,
+        "false_alarms_per_100_people_per_snapshot": 5.5,
+        "average_precision_95_by_projects": [
+          0.36820960398744357,
+          0.4357090635840858
+        ],
+        "precision_95_by_projects": [
+          0.42428460246746974,
+          0.5031491438365306
+        ],
+        "recall_95_by_projects": [
+          0.27362402806545716,
+          0.36990442054958184
+        ],
+        "gain_over_recency_95_by_projects": [
+          0.09759705043315456,
+          0.1631993165304332
+        ],
+        "gain_over_few_weeks_95_by_projects": [
+          0.0,
+          0.0
+        ],
+        "average_precision_95_by_people": [
+          0.3619280901340123,
+          0.4326924020162149
+        ],
+        "precision_95_by_people": [
+          0.40997412300421876,
+          0.49320031542109866
+        ],
+        "recall_95_by_people": [
+          0.2848215605142604,
+          0.3485580372613812
+        ],
+        "gain_over_recency_95_by_people": [
+          0.09442511477124334,
+          0.1575382626271445
+        ],
+        "gain_over_few_weeks_95_by_people": [
+          0.0,
+          0.0
+        ]
+      },
+      "logistic regression": {
+        "average_precision": 0.4404862278164769,
+        "roc_auc": 0.8396848146911956,
+        "alert_rate": 0.1,
+        "precision": 0.4857142857142857,
+        "recall": 0.3421383647798742,
+        "false_alarms_per_100_people_per_snapshot": 5.142857142857142,
+        "average_precision_95_by_projects": [
+          0.4061586277352638,
+          0.48723958055841743
+        ],
+        "precision_95_by_projects": [
+          0.44469003012615327,
+          0.5423281936725872
+        ],
+        "recall_95_by_projects": [
+          0.29998626373626375,
+          0.37888259413819875
+        ],
+        "gain_over_recency_95_by_projects": [
+          0.13612557472168055,
+          0.21844971730824878
+        ],
+        "gain_over_few_weeks_95_by_projects": [
+          0.026138922980090882,
+          0.071994864718147
+        ],
+        "average_precision_95_by_people": [
+          0.40759466594516486,
+          0.4780108203757837
+        ],
+        "precision_95_by_people": [
+          0.4444444444444444,
+          0.5299568854734245
+        ],
+        "recall_95_by_people": [
+          0.308496395987701,
+          0.3755119973253551
+        ],
+        "gain_over_recency_95_by_people": [
+          0.13912342502401936,
+          0.20541878139577827
+        ],
+        "gain_over_few_weeks_95_by_people": [
+          0.02339513552140783,
+          0.06946374371472135
+        ]
+      },
+      "boosted trees": {
+        "average_precision": 0.4393882266605047,
+        "roc_auc": 0.8409144038900779,
+        "alert_rate": 0.1,
+        "precision": 0.48214285714285715,
+        "recall": 0.33962264150943394,
+        "false_alarms_per_100_people_per_snapshot": 5.178571428571429,
+        "average_precision_95_by_projects": [
+          0.4103033488295147,
+          0.48459731347635443
+        ],
+        "precision_95_by_projects": [
+          0.4412986392933874,
+          0.542276523200079
+        ],
+        "recall_95_by_projects": [
+          0.31055117942240734,
+          0.37224144625091
+        ],
+        "gain_over_recency_95_by_projects": [
+          0.13336312010941984,
+          0.2209419378800166
+        ],
+        "gain_over_few_weeks_95_by_projects": [
+          0.024091986874586736,
+          0.07253727667925967
+        ],
+        "average_precision_95_by_people": [
+          0.40628030207289356,
+          0.475754571837332
+        ],
+        "precision_95_by_people": [
+          0.44177233740589905,
+          0.5281972291840713
+        ],
+        "recall_95_by_people": [
+          0.30663180505780896,
+          0.3758197315338965
+        ],
+        "gain_over_recency_95_by_people": [
+          0.13736170807356363,
+          0.2048070015873948
+        ],
+        "gain_over_few_weeks_95_by_people": [
+          0.02131019499089842,
+          0.06796577927961142
+        ]
+      }
+    },
+    "trees_minus_logistic_95_by_projects": [
+      -0.015160167923727265,
+      0.010564114875514443
+    ],
+    "warning": {
+      "days since last commit": {
+        "median_days_before_90_day_rule": 64.90287037036978,
+        "departures_with_an_earlier_snapshot": 294,
+        "flagged_a_snapshot_earlier_if_departed": 0.12244897959183673,
+        "flagged_a_snapshot_earlier_if_stayed": 0.059473237043330504
+      },
+      "fewest active weeks": {
+        "median_days_before_90_day_rule": 75.33607638888861,
+        "departures_with_an_earlier_snapshot": 294,
+        "flagged_a_snapshot_earlier_if_departed": 0.1870748299319728,
+        "flagged_a_snapshot_earlier_if_stayed": 0.03341829510053809
+      },
+      "logistic regression": {
+        "median_days_before_90_day_rule": 72.74842592592722,
+        "departures_with_an_earlier_snapshot": 294,
+        "flagged_a_snapshot_earlier_if_departed": 0.17687074829931973,
+        "flagged_a_snapshot_earlier_if_stayed": 0.03200226564712546
+      },
+      "boosted trees": {
+        "median_days_before_90_day_rule": 74.94618055555475,
+        "departures_with_an_earlier_snapshot": 294,
+        "flagged_a_snapshot_earlier_if_departed": 0.19047619047619047,
+        "flagged_a_snapshot_earlier_if_stayed": 0.03285188331917304
+      }
+    },
+    "calibration": [
+      {
+        "predicted": 0.004006692644443202,
+        "observed": 0.005357142857142857
+      },
+      {
+        "predicted": 0.01934973634583705,
+        "observed": 0.025892857142857145
+      },
+      {
+        "predicted": 0.06518273582556063,
+        "observed": 0.06964285714285715
+      },
+      {
+        "predicted": 0.18470894086884532,
+        "observed": 0.2017857142857143
+      },
+      {
+        "predicted": 0.4164400831165931,
+        "observed": 0.40714285714285714
+      }
+    ],
+    "groups": [
+      {
+        "group": "tenure under 1 year",
+        "people": 384,
+        "snapshots": 1244,
+        "departure_rate": 0.24356913183279744,
+        "average_precision": 0.5044699015653965,
+        "average_precision_few_weeks": 0.46781132248580914
+      },
+      {
+        "group": "tenure 1 to 3 years",
+        "people": 213,
+        "snapshots": 1165,
+        "departure_rate": 0.1407725321888412,
+        "average_precision": 0.4550207709209053,
+        "average_precision_few_weeks": 0.41526806622916074
+      },
+      {
+        "group": "tenure over 3 years",
+        "people": 335,
+        "snapshots": 3191,
+        "departure_rate": 0.10278909432779693,
+        "average_precision": 0.37536699198837636,
+        "average_precision_few_weeks": 0.33139938286795123
+      },
+      {
+        "group": "project up to 20 people",
+        "people": 80,
+        "snapshots": 460,
+        "departure_rate": 0.15434782608695652,
+        "average_precision": 0.4985741041430073,
+        "average_precision_few_weeks": 0.418902799578029
+      },
+      {
+        "group": "project 21 to 60 people",
+        "people": 170,
+        "snapshots": 1118,
+        "departure_rate": 0.1037567084078712,
+        "average_precision": 0.4045921878284211,
+        "average_precision_few_weeks": 0.3966934021607676
+      },
+      {
+        "group": "project over 60 people",
+        "people": 628,
+        "snapshots": 4022,
+        "departure_rate": 0.1511685728493287,
+        "average_precision": 0.4458758176007027,
+        "average_precision_few_weeks": 0.39177208952789827
+      }
+    ],
+    "explanations": {
+      "active_weeks_182": 1.3243373644567544,
+      "commits_364": 1.0074384945110817,
+      "commits_28": 0.6107356743056783,
+      "tenure_days": 0.2804726617301763,
+      "commits_91": 0.279271563079905,
+      "active_weeks_91": 0.2152716313134561,
+      "longest_gap_364": 0.17048887721016392,
+      "gap_ratio": 0.15459605729465592,
+      "days_since_last": 0.134907392032829,
+      "project_share_91": 0.02804187166716976,
+      "recent_share": 0.0021572551669020792,
+      "project_trend": 0.0019062792612676558,
+      "project_people_91": -0.001067287925868984,
+      "commits_182": -1.0530161269914584
+    }
+  }
+}
