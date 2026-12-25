@@ -2,27 +2,27 @@
   "observation_end": "2026-12-01T00:00:00Z",
   "projects": [
     {
+      "name": "tensorflow/models",
+      "language": "Python",
+      "commit": "8f3b2e48fff92a7fa8d504908b51a6eb51e868a0",
+      "role": "development"
+    },
+    {
+      "name": "pallets/flask",
+      "language": "Python",
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "role": "development"
+    },
+    {
       "name": "ytdl-org/youtube-dl",
       "language": "Python",
       "commit": "41b8560994f9c9a6d1591cd48e0b5d768634b100",
-      "role": "development"
-    },
-    {
-      "name": "3b1b/manim",
-      "language": "Python",
-      "commit": "fafa083a4fb274bba9cabde0b6e2f50ba6da0622",
-      "role": "development"
-    },
-    {
-      "name": "public-apis/public-apis",
-      "language": "Python",
-      "commit": "c0741066451b842e6974e4c91d80171862366b27",
       "role": "holdout"
     },
     {
-      "name": "EbookFoundation/free-programming-books",
+      "name": "apache/superset",
       "language": "Python",
-      "commit": "2c2af89798f835f9e7564b62365b2747358dcdc1",
+      "commit": "2954eeb9fe4c6e64950569222b40a2cfda217939",
       "role": "holdout"
     },
     {
@@ -32,15 +32,15 @@
       "role": "development"
     },
     {
-      "name": "twbs/bootstrap",
+      "name": "nodejs/node",
       "language": "JavaScript",
-      "commit": "ace67b724759f376250f6ac0a64c7b386a27f86f",
+      "commit": "3106c999aac8086e1cd9fbbfd82b7d02a9d1dd59",
       "role": "development"
     },
     {
-      "name": "Chalarangelo/30-seconds-of-code",
+      "name": "twbs/bootstrap",
       "language": "JavaScript",
-      "commit": "bd756f8b2283a38560efe83cb30af38324d4e9e9",
+      "commit": "ace67b724759f376250f6ac0a64c7b386a27f86f",
       "role": "holdout"
     },
     {
@@ -48,6 +48,12 @@
       "language": "JavaScript",
       "commit": "a1612768da16aab57c3d22f0c9b338fb7fd6e826",
       "role": "holdout"
+    },
+    {
+      "name": "puppeteer/puppeteer",
+      "language": "TypeScript",
+      "commit": "98faaaceef4f9992d3694eaf6b341e36e330343b",
+      "role": "development"
     },
     {
       "name": "angular/angular",
@@ -59,18 +65,12 @@
       "name": "ant-design/ant-design",
       "language": "TypeScript",
       "commit": "78c6616da7a8cd3985af5f9e83857b178d3f6500",
-      "role": "development"
-    },
-    {
-      "name": "freeCodeCamp/freeCodeCamp",
-      "language": "TypeScript",
-      "commit": "29e6f4371c30cf28548c1ef2f7cbdd25e57674e0",
       "role": "holdout"
     },
     {
-      "name": "nilbuild/developer-roadmap",
+      "name": "tailwindlabs/tailwindcss",
       "language": "TypeScript",
-      "commit": "565bec7aad85670080595acf41837442e1426c9c",
+      "commit": "f95406ebb8d9c53d377e0ebb5467c318704c93cf",
       "role": "holdout"
     },
     {
@@ -116,33 +116,33 @@
       "role": "holdout"
     },
     {
-      "name": "avelino/awesome-go",
+      "name": "gohugoio/hugo",
       "language": "Go",
-      "commit": "41e42063c4db742de58914a67020a5b796de8f58",
+      "commit": "74c421b779746060fe40f476e93c04f2d2100e5b",
       "role": "holdout"
+    },
+    {
+      "name": "swc-project/swc",
+      "language": "Rust",
+      "commit": "ae7313597ba90fc9ce936ce129aa0ef8a9bbbea7",
+      "role": "development"
+    },
+    {
+      "name": "fish-shell/fish-shell",
+      "language": "Rust",
+      "commit": "d3b55f98ea0eafcc4a5fa4d6dff18131cbcfb3b4",
+      "role": "development"
     },
     {
       "name": "firecracker-microvm/firecracker",
       "language": "Rust",
       "commit": "3478dd544fcbbd55a535e573049fbfadb797b04d",
-      "role": "development"
+      "role": "holdout"
     },
     {
       "name": "pnpm/pnpm",
       "language": "Rust",
       "commit": "5e9f27703da168690b718ba37727538137d50ca7",
-      "role": "development"
-    },
-    {
-      "name": "rust-unofficial/awesome-rust",
-      "language": "Rust",
-      "commit": "447c48b3d64bc1c6829b1f7de42742eef9ccb23f",
-      "role": "holdout"
-    },
-    {
-      "name": "servo/servo",
-      "language": "Rust",
-      "commit": "4078b50c7f0202b553d9a8fc03686fc7dac5f556",
       "role": "holdout"
     },
     {
