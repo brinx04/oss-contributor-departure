@@ -1,0 +1,28 @@
+[project]
+name = "contributor-departure"
+version = "2.0.0.dev0"
+description = "Predicts whether an active open-source contributor will stop committing to a project in the next 90 days."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.2", "pandas>=3.0", "scikit-learn>=1.8"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.14", "pip-audit>=2.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contributor_departure"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["data", "notebooks", "src/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
