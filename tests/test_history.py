@@ -75,7 +75,19 @@ def test_people_are_joined_by_email_or_full_name_only():
     assert identify_people(commits) == [0, 0, 0, 1, 2]
 
 
-@pytest.mark.parametrize("name", ["renovate[bot]", "nodejs-github-bot", "Copilot", "React Bot"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "renovate[bot]",
+        "nodejs-github-bot",
+        "Copilot",
+        "React Bot",
+        "Syncthing Release Automation",
+        "Build Service",
+        "ClangFormatLinterBot",
+        "components-release",
+    ],
+)
 def test_automation_is_recognised(name):
     assert AUTOMATED.search(name)
 
