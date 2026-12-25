@@ -1,0 +1,19 @@
+# 002: Choose projects by a written rule
+
+This rule was written before any selected project's history was opened. `scripts/select_projects.py`
+applies it, and its output is committed as `projects.json`.
+
+**Rule**
+1. For each of Python, JavaScript, TypeScript, Java, Go, Rust, C++ and PHP, list GitHub repositories
+   created before 2018 with more than 5,000 stars, most stars first. Archived ones are allowed.
+2. Skip forks, and skip django, scikit-learn, home-assistant and cargo, whose results were seen
+   during the feasibility test.
+3. Keep the first four per language with 5,000 to 80,000 commits on the default branch.
+4. Order those four by the SHA-256 of their name. The first two are for development, the last two
+   are the holdout, which is not scored until the final evaluation.
+
+**Fixed dates:** observation ends 1 Dec 2026. Training labels end by 1 Jan 2023, and validation
+labels end by 1 Jul 2024. Everything later is the test period.
+
+**Trade-off:** today's stars favour projects that survived, so results do not describe small or
+failing projects. The commit limits remove tutorials and lists, and keep downloads small.
