@@ -91,7 +91,10 @@ def final(args: argparse.Namespace) -> None:
     """Score the test period once. The holdout stops being a fair test if this is used to tune."""
     target = args.results / "final.json"
     if target.exists():
-        raise SystemExit(f"{target} exists. The final evaluation is meant to run once.")
+        raise SystemExit(
+            f"{target} exists. The final evaluation is meant to run once. "
+            "To reproduce it, pass a new folder: departure --results check final"
+        )
     development = load_table(args.projects, "development", args.cache)
     holdout = load_table(args.projects, "holdout", args.cache)
     fit_on = development[development["period"].isin(["train", "validation"])]
