@@ -111,13 +111,27 @@ def identify_people(commits: list[Commit]) -> list[int]:
     return [numbers.setdefault(find(key), len(numbers)) for key in keys]
 
 
-def extract_events(commits: list[Commit], head: str, observation_end: float) -> Events:
+def number_commits(commits: list[Commit], head: str) -> list[tuple[str, int, float]]:
+    """(sha, person number, landing day) for every commit by a person, in landing order."""
     landed = landing_times(commits, head)
     human = [c for c in commits if not AUTOMATED.search(c.email) and not AUTOMATED.search(c.name)]
     human.sort(key=lambda c: (landed[c.sha], c.sha))
-    person = np.array(identify_people(human), dtype=np.int32)
-    day = np.array([landed[c.sha] for c in human], dtype=float) / SECONDS_PER_DAY
+    people = identify_people(human)
+    return [
+        (c.sha, person, landed[c.sha] / SECONDS_PER_DAY)
+        for c, person in zip(human, people, strict=True)
+    ]
+
+
+def extract_events(commits: list[Commit], head: str, observation_end: float) -> Events:
+    numbered = number_commits(commits, head)
+    person = np.array([person for _, person, _ in numbered], dtype=np.int32)
+    day = np.array([day for _, _, day in numbered], dtype=float)
     return Events(person, day).before(observation_end)
+
+
+def repo_path(cache: Path, name: str) -> Path:
+    return cache / "git" / (name.replace("/", "__") + ".git")
 
 
 def events_path(cache: Path, name: str) -> Path:
@@ -126,7 +140,7 @@ def events_path(cache: Path, name: str) -> Path:
 
 def collect(project: dict, observation_end: float, cache: Path) -> str:
     """Download one project and save its anonymous events. Names and emails stay in the clone."""
-    repo = cache / "git" / (project["name"].replace("/", "__") + ".git")
+    repo = repo_path(cache, project["name"])
     repo.parent.mkdir(parents=True, exist_ok=True)
     clone(project["name"], project["commit"], repo)
     commits = read_commits(repo, project["commit"])

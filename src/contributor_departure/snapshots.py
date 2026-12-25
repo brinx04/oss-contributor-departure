@@ -1,4 +1,4 @@
-"""Monthly snapshots: what was known about each active person, and whether they then stopped.
+"""Monthly snapshots: what was known about each active person, and how long they were then silent.
 
 Every feature uses only commits that landed strictly before the snapshot day.
 """
@@ -9,7 +9,9 @@ import pandas as pd
 from .history import Events
 
 STEP = 28  # days between snapshots
-HORIZON = 90  # days without a commit that count as a departure
+BREAK = 90  # silent days that count as at least a break
+LASTING = 365  # silent days that count as a lasting departure
+HORIZONS = (90, 180, LASTING)
 YEAR = 364  # 52 whole weeks, so windows never contain part-weeks
 ACTIVE_WITHIN = 28
 MIN_ACTIVE_WEEKS = 3
@@ -33,9 +35,14 @@ FEATURES = [
 
 
 def snapshot_days(first: float, observation_end: float) -> np.ndarray:
-    """Every 28 days, counted back from the last day whose 90-day outcome is fully observed."""
-    last = observation_end - HORIZON
+    """Every 28 days, counted back from the last day whose 365-day outcome is fully observed."""
+    last = observation_end - LASTING
     return last - STEP * np.arange(int((last - first) // STEP), -1, -1)
+
+
+def departed(table: pd.DataFrame, horizon: int = LASTING) -> pd.Series:
+    """Whether each snapshot was followed by at least `horizon` days without a commit."""
+    return table["silent_days_after"] >= horizon
 
 
 def build_snapshots_loop(events: Events, days: np.ndarray) -> pd.DataFrame:
@@ -77,10 +84,10 @@ def build_snapshots_loop(events: Events, days: np.ndarray) -> pd.DataFrame:
                     "project_share_91": commits_91 / project_91,
                     "project_people_91": people_91,
                     "project_trend": project_91 / project_182,
-                    "departed": not any(t <= d < t + HORIZON for d in own),
+                    "silent_days_after": min((d - t for d in own if d >= t), default=np.inf),
                 }
             )
-    return pd.DataFrame(rows, columns=["person", "day", *FEATURES, "departed"])
+    return pd.DataFrame(rows, columns=["person", "day", *FEATURES, "silent_days_after"])
 
 
 def build_snapshots(events: Events, days: np.ndarray) -> pd.DataFrame:
@@ -130,6 +137,9 @@ def build_snapshots(events: Events, days: np.ndarray) -> pd.DataFrame:
     else:
         longest = np.zeros(0)
 
+    after = np.minimum(end, len(day) - 1)
+    returns = (end < len(day)) & (person[after] == who)
+
     by_day = np.sort(events.day)
     so_far = np.searchsorted(by_day, days)
     project_91 = so_far - np.searchsorted(by_day, days - 91)
@@ -152,6 +162,6 @@ def build_snapshots(events: Events, days: np.ndarray) -> pd.DataFrame:
             "project_share_91": commits_91 / project_91[snapshot],
             "project_people_91": people_91[snapshot],
             "project_trend": project_91[snapshot] / project_182[snapshot],
-            "departed": commits_before(who, t + HORIZON) == end,
+            "silent_days_after": np.where(returns, day[after] - t, np.inf),
         }
     )
