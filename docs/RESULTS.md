@@ -28,6 +28,10 @@ committed before the test projects were downloaded, and merged before they were 
 - Among regular contributors the model gains more, but from only 68 departures.
 - Boosted trees, seven other ideas, and review and comment activity did not help.
 
+**Repeatability.** On 25 Dec 2026 a fresh clone at `04acd5a`, on the same machine, followed only the
+README, downloaded all 64 histories again, and produced identical `development.json` and
+`final.json` files. An earlier attempt stopped on a dropped connection, which is now retried.
+
 <!-- results:start -->
 ### New test projects, 2024-07-15 to 2025-12-01
 
