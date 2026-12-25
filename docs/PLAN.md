@@ -39,13 +39,13 @@ Audit run on 25 Dec 2026 against commit `2db7aaa`. A pattern search of all non-C
 ## Order of work (one branch and PR each)
 1. [x] **Start:** tag `v1-rule-labels`, add `docs/PLAN.md` with this evidence, and replace the README's claims with a plain statement of the flaw.
 2. [x] **Baseline:** commit the timing script and `docs/RESULTS.md`. Medians of 3 runs so far: generate 18.0 s, features 10.8 s, label 1.6 s, train 6.4 s (i7-13650HX, 16 GB).
-3. [ ] **Foundation:** pinned environment, licence, CI, and the project-selection rule in `docs/decisions/`.
-4. [ ] **Pipeline:** clone at fixed commits, then build past-only features at regular cutoff dates. Test each v1 bug that still applies with a test that fails first.
-5. [ ] **Leakage tests:** fail if changing future commits changes any feature, or if a simple rule on the inputs reproduces the label.
+3. [x] **Foundation:** pinned environment, licence, CI, and the project-selection rule in `docs/decisions/`.
+4. [x] **Pipeline:** clone at fixed commits, then build past-only features at regular cutoff dates. Test each v1 bug that still applies with a test that fails first.
+5. [x] **Leakage tests:** fail if changing future commits changes any feature, or if a simple rule on the inputs reproduces the label.
 6. [ ] **Baselines, then models:** recency, then logistic regression, then boosted trees. Keep the simplest one that wins.
 7. [ ] **Final evaluation, once:** a later time period and unseen projects. Report precision and recall at a fixed alert rate, warning time, false alarms per 100 people per month, and confidence intervals by person.
 8. [ ] **Explanations:** correct per-prediction maths, shown only for groups.
-9. [ ] **Speed:** profile, replace loops, and re-measure. The new pipeline does different work from v1, so I will time a slow and a fast version of the same step rather than claim a speed-up over v1.
+9. [x] **Speed:** profile, replace loops, and re-measure. The new pipeline does different work from v1, so I will time a slow and a fast version of the same step rather than claim a speed-up over v1.
 10. [ ] **Finish:** README, `docs/INTERVIEW.md`, fresh-clone test.
 
 ## Improvements, ranked by value against effort

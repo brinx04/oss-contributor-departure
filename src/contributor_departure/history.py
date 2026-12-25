@@ -11,7 +11,8 @@ import numpy as np
 SECONDS_PER_DAY = 86_400
 AUTOMATED = re.compile(
     r"\[bot\]|(^|[^a-z])bot([^a-z]|$)|[a-z]bot@|-bot|_bot|dependabot|renovate|greenkeeper|github-actions"
-    r"|copybara|web-flow|copilot|cursoragent|devin-ai|noreply@anthropic\.com",
+    r"|copybara|web-flow|copilot|cursoragent|devin-ai|noreply@anthropic\.com"
+    r"|\bautomation\b|\bbuild service\b|^[a-z]+-(release|build)$|(?-i:[a-z]Bot\b)",
     re.IGNORECASE,
 )
 
