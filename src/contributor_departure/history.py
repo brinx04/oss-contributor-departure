@@ -1,14 +1,20 @@
 """Turn a project's git history into anonymous (person number, landing day) events."""
 
 import json
+import os
 import re
+import shutil
+import stat
 import subprocess
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
 SECONDS_PER_DAY = 86_400
+GITHUB = "https://github.com/"
+ATTEMPTS = 4
 AUTOMATED = re.compile(
     r"\[bot\]|(^|[^a-z])bot([^a-z]|$)|[a-z]bot@|-bot|_bot|dependabot|renovate|greenkeeper|github-actions"
     r"|copybara|web-flow|copilot|cursoragent|devin-ai|noreply@anthropic\.com"
@@ -43,22 +49,45 @@ def load_projects(path: Path, role: str) -> tuple[list[dict], str]:
     return [p for p in config["projects"] if p["role"] == role], config["observation_end"]
 
 
+def run_git(*args: str) -> bytes:
+    """Run git, retrying because even reading a partial clone can need the network."""
+    for attempt in range(ATTEMPTS):
+        result = subprocess.run(["git", *args], capture_output=True)
+        if result.returncode == 0:
+            return result.stdout
+        time.sleep(5 * attempt)
+    problem = " ".join(result.stderr.decode(errors="replace").split())[-300:]
+    raise SystemExit(
+        f"git {args[0]} failed: {problem}. Finished work is kept, run the command again"
+    )
+
+
+def remove_folder(path: Path) -> None:
+    """Delete a folder of our own making. Git marks files read-only, which Windows refuses."""
+
+    def make_writable(action, name, _):
+        os.chmod(name, stat.S_IWRITE)
+        action(name)
+
+    shutil.rmtree(path, onexc=make_writable)
+
+
 def clone(name: str, commit: str, target: Path) -> None:
     """Clone commits only, without file contents, and check that the fixed commit is present."""
     if not target.exists():
         partial = target.with_suffix(".partial")
-        url = f"https://github.com/{name}.git"
-        command = ["git", "clone", "-q", "--bare", "--single-branch", "--filter=tree:0", url]
-        subprocess.run([*command, str(partial)], check=True)
+        if partial.exists():
+            remove_folder(partial)
+        options = ["-q", "--bare", "--single-branch", "--filter=tree:0"]
+        run_git("clone", *options, GITHUB + name, str(partial))
         partial.rename(target)
-    subprocess.run(["git", "-C", str(target), "cat-file", "-e", commit], check=True)
+    run_git("-C", str(target), "cat-file", "-e", commit)
 
 
 def read_commits(repo: Path, commit: str) -> list[Commit]:
     """Read the history of `commit`. %aE and %aN apply the project's own .mailmap."""
     fields = "%H%x1f%P%x1f%ct%x1f%aE%x1f%aN%x1e"
-    command = ["git", "-C", str(repo), "log", commit, f"--format={fields}"]
-    output = subprocess.run(command, capture_output=True, check=True).stdout
+    output = run_git("-C", str(repo), "log", commit, f"--format={fields}")
     commits = []
     for record in output.decode("utf-8", errors="replace").split("\x1e"):
         if record.strip():

@@ -10,7 +10,131 @@ in [005](decisions/005-a-lasting-departure.md) and
 
 ## Predicting departures
 
+The final test was scored once on 25 Dec 2026 with the code at `f85e175`. The report code was
+committed before the test projects were downloaded, and merged before they were scored.
+
+**What it shows**
+- Just over half of 90-day departures were breaks.
+- On new projects, logistic regression beat the best simple rule on ROC AUC and average precision,
+  at all three label lengths. The gain is modest: 27.1% of its alerts were lasting departures,
+  against 23.1% for the rule.
+- Development results were mixed. The model beat that rule on average precision in the first period
+  and lost to it in the second, so one good final test is evidence and not proof.
+- An earlier check had suggested a larger, steadier gain. It compared against weaker rules.
+- It is no better than the rule for people with over 3 years in a project, and close to it in
+  projects with over 60 active people.
+- The model does not warn earlier. One snapshot before the end, it had flagged about as many future
+  departures as the rule.
+- Among regular contributors the model gains more, but from only 68 departures.
+- Boosted trees, seven other ideas, and review and comment activity did not help.
+
+**Repeatability.** On 25 Dec 2026 a fresh clone at `04acd5a`, on the same machine, followed only the
+README, downloaded all 64 histories again, and produced identical `development.json` and
+`final.json` files. An earlier attempt stopped on a dropped connection, which is now retried.
+
 <!-- results:start -->
+### New test projects, 2024-07-15 to 2025-12-01
+
+Fitted on 21,658 development snapshots.
+
+**52% of 90-day departures were breaks.** After 11.1% of snapshots the person was silent for at least 90 days. 5.8% came back before day 365, and 5.3% did not.
+
+7,781 snapshots of 1,107 people in 47 projects, with 409 departures. Base rate: 5.3%.
+
+| Method | ROC AUC (95%) | Lift (95%) | Precision | Recall | Average precision |
+| --- | --- | --- | --- | --- | --- |
+| Days since last commit | 0.697 (0.672 to 0.722) | 2.4x (2.1 to 2.8) | 12.8% | 24.4% | 0.110 |
+| Fewest active weeks | 0.829 (0.808 to 0.849) | 4.3x (3.3 to 5.3) | 22.6% | 43.0% | 0.211 |
+| Fewest commits in a year | 0.827 (0.801 to 0.854) | 4.4x (3.6 to 5.2) | 23.1% | 44.0% | 0.254 |
+| Logistic regression | 0.863 (0.842 to 0.884) | 5.1x (4.2 to 6.1) | 27.1% | 51.6% | 0.299 |
+| Boosted trees | 0.857 (0.837 to 0.879) | 4.9x (4.0 to 5.8) | 25.5% | 48.7% | 0.271 |
+
+Logistic regression minus fewest commits in a year: average precision +0.045 (+0.010 to +0.082), ROC AUC +0.036 (+0.023 to +0.048).
+
+Of the 780 alerts from logistic regression, 27% were lasting departures, 15% were breaks and 58% stayed.
+
+**The three label lengths, on the same snapshots.** Compare within a row only, because average precision falls when departures are rarer.
+
+| No commits for | Base rate | logistic regression AP | fewest commits in a year AP | Gain (95%) | ROC AUC |
+| --- | --- | --- | --- | --- | --- |
+| 90 days | 11.1% | 0.404 | 0.352 | +0.032 to +0.073 | 0.842 |
+| 180 days | 7.3% | 0.329 | 0.293 | +0.010 to +0.064 | 0.857 |
+| 365 days | 5.3% | 0.299 | 0.254 | +0.010 to +0.082 | 0.863 |
+
+**What happened after each alert, by share of people flagged**
+
+| Method | Flagged | Alerts | Lasting departure | Break | Stayed | Recall |
+| --- | --- | --- | --- | --- | --- | --- |
+| Logistic regression | 5% | 388 | 34.3% | 14.9% | 50.8% | 32.5% |
+| Logistic regression | 10% | 780 | 27.1% | 15.0% | 57.9% | 51.6% |
+| Logistic regression | 20% | 1556 | 18.7% | 14.6% | 66.7% | 71.1% |
+| Fewest commits in a year | 5% | 388 | 31.7% | 14.9% | 53.4% | 30.1% |
+| Fewest commits in a year | 10% | 780 | 23.1% | 15.5% | 61.4% | 44.0% |
+| Fewest commits in a year | 20% | 1556 | 17.2% | 14.5% | 68.3% | 65.5% |
+
+**Regular contributors only** (active in at least 8 of the last 26 weeks)
+
+5,136 snapshots of 537 people in 46 projects, with 68 departures. Base rate: 1.3%.
+
+| Method | ROC AUC (95%) | Lift (95%) | Precision | Recall | Average precision |
+| --- | --- | --- | --- | --- | --- |
+| Days since last commit | 0.741 (0.685 to 0.789) | 3.2x (2.3 to 4.0) | 4.3% | 32.4% | 0.036 |
+| Fewest active weeks | 0.693 (0.647 to 0.758) | 2.9x (2.0 to 4.1) | 3.9% | 29.4% | 0.030 |
+| Fewest commits in a year | 0.704 (0.639 to 0.798) | 3.2x (2.1 to 5.8) | 4.3% | 32.4% | 0.038 |
+| Logistic regression | 0.797 (0.755 to 0.859) | 4.4x (3.2 to 6.8) | 5.8% | 44.1% | 0.068 |
+| Boosted trees | 0.807 (0.777 to 0.853) | 4.3x (3.3 to 6.4) | 5.7% | 42.6% | 0.053 |
+
+Logistic regression minus fewest commits in a year: average precision +0.030 (+0.011 to +0.063), ROC AUC +0.093 (+0.021 to +0.148).
+
+**Flagged one snapshot earlier**, before the last commit
+
+| Method | Before a lasting departure | Otherwise |
+| --- | --- | --- |
+| Logistic regression | 24.7% | 4.5% |
+| Fewest commits in a year | 26.0% | 4.8% |
+
+**Calibration of logistic regression**, in five equal groups
+
+| Predicted risk | Observed |
+| --- | --- |
+| 0.2% | 0.1% |
+| 0.6% | 0.6% |
+| 1.8% | 2.0% |
+| 5.2% | 5.0% |
+| 19.1% | 18.6% |
+
+**What followed, by weeks active in the last 26**
+
+| Active weeks | People | Lasting departure | Break |
+| --- | --- | --- | --- |
+| 3 to 4 | 757 | 19.2% | 14.4% |
+| 5 to 7 | 541 | 7.1% | 11.2% |
+| 8 to 11 | 420 | 2.4% | 5.3% |
+| 12 to 16 | 331 | 1.4% | 1.9% |
+| 17 to 21 | 231 | 0.9% | 0.8% |
+| 22 to 26 | 105 | 0.2% | 0.2% |
+
+**Where it works**
+
+| Group | People | Departures | Base rate | ROC AUC | AP | Rule AP |
+| --- | --- | --- | --- | --- | --- | --- |
+| Under 1 year in the project | 483 | 228 | 15.1% | 0.793 | 0.399 | 0.350 |
+| 1 to 3 years in the project | 352 | 89 | 4.5% | 0.803 | 0.164 | 0.149 |
+| Over 3 years in the project | 473 | 92 | 2.1% | 0.835 | 0.123 | 0.132 |
+| Up to 20 active people | 208 | 52 | 4.5% | 0.880 | 0.354 | 0.248 |
+| 21 to 60 active people | 626 | 226 | 6.9% | 0.875 | 0.388 | 0.321 |
+| Over 60 active people | 515 | 131 | 3.9% | 0.830 | 0.187 | 0.180 |
+
+**Why logistic regression flags people**, as a difference in log-odds from the rest
+
+| Reason | Difference |
+| --- | --- |
+| Fewer active weeks | +1.53 |
+| Fewer commits | +0.74 |
+| Longer pauses | +0.31 |
+| Shorter time in the project | +0.68 |
+| Everything else | +0.06 |
+
 ### Development projects, used to choose the method
 
 **2021-07 to 2022-12**
@@ -66,6 +190,15 @@ Gain in average precision over the 14-input logistic regression, 95% interval by
 | Add 26 weekly commit counts | -0.020 to +0.007 | +0.001 to +0.016 | no |
 | Add time of year | -0.005 to +0.004 | -0.002 to +0.006 | no |
 | Add all of these inputs | -0.023 to +0.017 | +0.005 to +0.025 | no |
+
+**Reviews and comments**, on 4 projects, with intervals by person because there are so few projects
+
+| Period | Departures | AP before | AP after | Gain (95%) | Still discussing |
+| --- | --- | --- | --- | --- | --- |
+| 2021-07 to 2022-12 | 41 | 0.316 | 0.303 | -0.076 to +0.053 | 29% |
+| 2023-01 to 2024-06 | 48 | 0.354 | 0.365 | -0.033 to +0.051 | 25% |
+
+Kept: no. "Still discussing" is the share of lasting departures where the person reviewed or commented in the project during the following year.
 
 ### Version 1: 90-day departures
 

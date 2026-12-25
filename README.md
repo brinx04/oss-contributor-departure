@@ -1,26 +1,43 @@
 # Contributor departure
 
-Will an active open-source contributor stop committing to a project for a year? This
-project tests how well public git history can answer that, and whether a model beats a simple rule.
+**When an active open-source contributor goes quiet for 90 days, it is a break slightly more often
+than a goodbye.** Just over half were committing again before a full year had passed.
 
-**A second version is being tested.** Most 90-day "departures" turned out to be breaks, so the
-outcome is changing to 365 days without a commit. The table below is version 1, with the 90-day
-outcome. See [decision 005](docs/decisions/005-a-lasting-departure.md).
+So this project predicts lasting departures: no commits to the project for 365 days. On new
+projects the model had never seen, it ranked people clearly better than the best simple rule,
+"fewest commits in the last year", but the gain is modest. In one of two earlier development
+periods the rule did better on average precision.
 
-## Version 1 results
+## Results on new projects
 
 <!-- results:start -->
-4,621 snapshots of 558 people in 16 projects that were unseen at the time, July 2024 to September 2026. Base rate: 10.5%. The code is at the `90-day-version` tag.
+**52% of 90-day departures were breaks.** After 11.1% of snapshots the person was silent for at least 90 days. 5.8% came back before day 365, and 5.3% did not.
 
-| Method | ROC AUC | Average precision (95%) | Precision | Recall |
-| --- | --- | --- | --- | --- |
-| Days since last commit | 0.699 | 0.197 (0.184 to 0.231) | 23.2% | 22.0% |
-| Fewest active weeks | 0.829 | 0.356 (0.323 to 0.409) | 40.9% | 38.8% |
-| Logistic regression | 0.847 | 0.379 (0.334 to 0.455) | 45.0% | 42.7% |
-| Boosted trees | 0.847 | 0.378 (0.331 to 0.454) | 43.3% | 41.1% |
+7,781 snapshots of 1,107 people in 47 projects, with 409 departures. Base rate: 5.3%.
+
+| Method | ROC AUC (95%) | Lift (95%) | Precision | Recall | Average precision |
+| --- | --- | --- | --- | --- | --- |
+| Days since last commit | 0.697 (0.672 to 0.722) | 2.4x (2.1 to 2.8) | 12.8% | 24.4% | 0.110 |
+| Fewest active weeks | 0.829 (0.808 to 0.849) | 4.3x (3.3 to 5.3) | 22.6% | 43.0% | 0.211 |
+| Fewest commits in a year | 0.827 (0.801 to 0.854) | 4.4x (3.6 to 5.2) | 23.1% | 44.0% | 0.254 |
+| Logistic regression | 0.863 (0.842 to 0.884) | 5.1x (4.2 to 6.1) | 27.1% | 51.6% | 0.299 |
+| Boosted trees | 0.857 (0.837 to 0.879) | 4.9x (4.0 to 5.8) | 25.5% | 48.7% | 0.271 |
+
+Logistic regression minus fewest commits in a year: average precision +0.045 (+0.010 to +0.082), ROC AUC +0.036 (+0.023 to +0.048).
+
+Of the 780 alerts from logistic regression, 27% were lasting departures, 15% were breaks and 58% stayed.
 <!-- results:end -->
 
-[docs/RESULTS.md](docs/RESULTS.md) has the development results for the new outcome.
+- **How to read it.** The top 10% of people are flagged at each monthly (28-day) snapshot. Lift is
+  precision divided by the base rate, so 1.0x is guessing. Intervals resample whole projects.
+- **Why not accuracy?** Predicting that nobody leaves would be right about 95% of the time and find
+  no one.
+- **Fair test.** 48 projects were picked by a written rule and fixed by commit hash. The method was
+  chosen on other projects, the report code was written first, and the test was scored once. One
+  of the 48 had nobody active enough to score.
+
+[docs/RESULTS.md](docs/RESULTS.md) has 90 and 180 days, regular contributors, calibration, weak
+spots, and the ideas that did not help. `site/` is a small page for exploring the alert rate.
 
 ## Run it
 
@@ -36,41 +53,51 @@ uv run departure --results check develop
 uv run departure --results check final
 ```
 
-The files in `check` should match those in `results`.
+`check/development.json` and `check/final.json` should match the files in `results/`. To open the
+page, run `uv run python -m http.server -d site` and go to http://localhost:8000.
 
 ## How it works
 
-1. **Projects** are chosen by a [written rule](docs/decisions/002-project-selection.md) and fixed
-   by commit hash in `projects.json`: 16 to develop on and 48 to test on.
+1. **Projects** follow a [written rule](docs/decisions/002-project-selection.md): 16 to develop on
+   and 48 to test on.
 2. **History** becomes (person number, day) events. Each commit is dated by when it
    [reached the main branch](docs/decisions/003-dates-and-identities.md), so a snapshot never sees
    work that had not been merged.
 3. **Snapshots** every 28 days cover people active in the last 28 days and in at least 3 of the
    last 26 weeks. All 14 inputs use only earlier commits.
-4. **Methods** are two rules, logistic regression and boosted trees. The
-   [choice rule](docs/decisions/004-models-and-evaluation.md) was written before any score was seen.
-5. **Leakage tests** change the future and check that no input moves, and reject any label that can
+4. **Outcomes** are a [lasting departure, a break, or neither](docs/decisions/005-a-lasting-departure.md).
+   Every snapshot has a full year of outcome.
+5. **Methods** are three rules, logistic regression and boosted trees. Development projects are
+   scored by models that never saw them. The
+   [choice rules](docs/decisions/006-development-and-final-test.md) were written before scoring.
+6. **Leakage tests** change the future and check that no input moves, and reject any label that can
    be computed from the inputs.
 
 ## Limits
 
-- A departure means no commits landing in one project for 90 days. Reviewing, triage, a new email
-  address under a different name, or moving to another project all look the same.
+- A departure means no commits landing in one project for a year. In a trial on four projects, 25%
+  to 29% of these people still reviewed or commented there during that year.
+- Some people return after more than a year, so "lasting" is not "permanent".
+- A new email address under a different name, or a move to another project, looks like leaving.
+- Regular contributors rarely leave, so results for them rest on few departures.
 - It is not a measure of burnout, wellbeing or performance.
 - Popular projects that are still well known today are over-represented.
 - AI-written commits under a person's own name cannot be told apart from their own work.
 
 ## Ethics
 
-- **Do not use this to judge, rank or monitor employees or volunteers.** More than half of all
-  alerts are wrong, and stopping is not a failure.
+- **Do not use this to judge, rank or monitor employees or volunteers.** Most alerts are wrong, and
+  stopping is not a failure.
 - Raw histories contain names and email addresses. They stay in the untracked `cache/` folder.
 - Only group results are published, never for groups under 20 people, and no command scores a named
   person.
 
 ## Where this came from
 
-This repository was called Silent Burnout Detector. The first version simulated developers and
+Version 1 used 90 silent days as a departure. It is at the
+[`90-day-version`](https://github.com/brinx04/oss-contributor-departure/tree/90-day-version) tag.
+
+Before that, the repository was called Silent Burnout Detector. That version simulated developers and
 labelled them with rules on the same columns its models used, so its scores were meaningless and
 are withdrawn. `uv run python scripts/audit_v1.py` proves it from the
 [`v1-rule-labels`](https://github.com/brinx04/oss-contributor-departure/tree/v1-rule-labels) tag.
