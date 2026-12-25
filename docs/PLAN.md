@@ -38,7 +38,7 @@ Audit run on 25 Dec 2026 against commit `2db7aaa`. A pattern search of all non-C
 
 ## Order of work (one branch and PR each)
 1. [x] **Start:** tag `v1-rule-labels`, add `docs/PLAN.md` with this evidence, and replace the README's claims with a plain statement of the flaw.
-2. [ ] **Baseline:** commit the timing script and `docs/RESULTS.md`. Medians of 3 runs so far: generate 18.0 s, features 10.8 s, label 1.6 s, train 6.4 s (i7-13650HX, 16 GB).
+2. [x] **Baseline:** commit the timing script and `docs/RESULTS.md`. Medians of 3 runs so far: generate 18.0 s, features 10.8 s, label 1.6 s, train 6.4 s (i7-13650HX, 16 GB).
 3. [ ] **Foundation:** pinned environment, licence, CI, and the project-selection rule in `docs/decisions/`.
 4. [ ] **Pipeline:** clone at fixed commits, then build past-only features at regular cutoff dates. Test each v1 bug that still applies with a test that fails first.
 5. [ ] **Leakage tests:** fail if changing future commits changes any feature, or if a simple rule on the inputs reproduces the label.
