@@ -22,7 +22,6 @@ packages = ["src/contributor_departure"]
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["data"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "NPY"]
