@@ -4,6 +4,7 @@ import subprocess
 import numpy as np
 import pytest
 
+from contributor_departure import history
 from contributor_departure.history import (
     AUTOMATED,
     Commit,
@@ -95,3 +96,30 @@ def test_automation_is_recognised(name):
 @pytest.mark.parametrize("name", ["Abbott Lee", "Talbot Ray", "Bothwell", "ana@botany.org"])
 def test_people_are_not_mistaken_for_automation(name):
     assert not AUTOMATED.search(name)
+
+
+def test_a_dropped_connection_is_retried_and_then_explained(monkeypatch):
+    outcomes = [1, 1, 0]
+
+    def run(command, **_):
+        code = outcomes.pop(0)
+        return subprocess.CompletedProcess(command, code, b"done", b"Could not resolve host")
+
+    monkeypatch.setattr(history.subprocess, "run", run)
+    monkeypatch.setattr(history.time, "sleep", lambda _: None)
+    assert history.run_git("log") == b"done"
+    outcomes += [1] * history.ATTEMPTS
+    with pytest.raises(SystemExit, match="Could not resolve host.*run the command again"):
+        history.run_git("log")
+
+
+def test_a_half_finished_download_is_replaced(repo, tmp_path_factory, monkeypatch):
+    source, head = repo
+    target = tmp_path_factory.mktemp("cache") / "p.git"
+    partial = target.with_suffix(".partial")
+    partial.mkdir()
+    (partial / "leftover").write_text("from a stopped run")
+    monkeypatch.setattr(history, "GITHUB", source.parent.as_uri() + "/")
+    history.clone(source.name, head, target)
+    assert len(read_commits(target, head)) == 5
+    assert not partial.exists() and not (target / "leftover").exists()
