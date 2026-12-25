@@ -23,3 +23,13 @@ failing projects. The commit limits keep downloads small.
 lists such as `awesome-go`. Tags mark software releases, so 30 were required and the rule re-run.
 This used repository metadata only, before any selected history was downloaded. The first selection
 is in the commit before this one. `SecLists` still passes; it was kept rather than tuning the rule by hand.
+
+## Second selection, for the 365-day version
+
+The first 16 holdout projects have been scored, so they carry the role `first_test` and are not
+used again. New test projects follow the same rule with three changes, written before running it:
+up to six projects per language instead of four, every project already in `projects.json` is
+skipped, and all of them get the role `test`. Search results are read past the first 100, because
+the best-known projects are taken.
+
+If a language has fewer than six, the others are not topped up. At least 40 in total are required.

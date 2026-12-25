@@ -1,4 +1,4 @@
-"""Write the results tables in README.md and docs/RESULTS.md from results/*.json."""
+"""Write the generated parts of README.md, docs/RESULTS.md and site/data.json from results/."""
 
 import json
 import sys
@@ -11,113 +11,288 @@ FAMILIES = {
     "Fewer commits": ["commits_28", "commits_91", "commits_182", "commits_364"],
     "Longer pauses": ["days_since_last", "longest_gap_364", "gap_ratio"],
     "Shorter time in the project": ["tenure_days"],
-    "Everything else": [
-        "recent_share",
-        "project_share_91",
-        "project_people_91",
-        "project_trend",
-    ],
+    "Everything else": ["recent_share", "project_share_91", "project_people_91", "project_trend"],
 }
 
 
-def span(values: list[float]) -> str:
-    return f"{values[0]:.3f} to {values[1]:.3f}"
+def read(name: str) -> dict:
+    return json.loads((ROOT / "results" / name).read_text(encoding="utf-8"))
 
 
-def main_table(part: dict) -> str:
-    lines = [
-        "| Method | Average precision (95% interval) | Precision | Recall | False alarms |",
-        "|---|---|---|---|---|",
+def span(values: list[float], form: str = ".3f") -> str:
+    return f"{values[0]:{form}} to {values[1]:{form}}"
+
+
+def table(header: list[str], rows: list[list[str]]) -> str:
+    lines = [header, ["---"] * len(header), *rows]
+    return "\n".join("| " + " | ".join(row) + " |" for row in lines)
+
+
+def methods(part: dict) -> str:
+    rows = [
+        [
+            name.capitalize(),
+            f"{m['roc_auc']:.3f} ({span(m['roc_auc_95'])})",
+            f"{m['lift']:.1f}x ({span(m['lift_95'], '.1f')})",
+            f"{m['precision']:.1%}",
+            f"{m['recall']:.1%}",
+            f"{m['average_precision']:.3f}",
+        ]
+        for name, m in part["methods"].items()
     ]
-    for name, m in part["methods"].items():
-        lines.append(
-            f"| {name.capitalize()} | {m['average_precision']:.3f} "
-            f"({span(m['average_precision_95_by_projects'])}) | {m['precision']:.1%} "
-            f"| {m['recall']:.1%} | {m['false_alarms_per_100_people_per_snapshot']:.1f} |"
-        )
-    return "\n".join(lines)
-
-
-def gains(part: dict, chosen: str) -> str:
-    m = part["methods"][chosen]
-    return (
-        f"{chosen.capitalize()} minus each rule, 95% interval by project: "
-        f"{span(m['gain_over_recency_95_by_projects'])} against days since last commit, and "
-        f"{span(m['gain_over_few_weeks_95_by_projects'])} against fewest active weeks."
-    )
+    header = ["Method", "ROC AUC (95%)", "Lift (95%)", "Precision", "Recall", "Average precision"]
+    return table(header, rows)
 
 
 def describe(part: dict) -> str:
     return (
-        f"{part['snapshots']:,} snapshots of {part['people']} people in {part['projects']} "
-        f"projects. {part['departure_rate']:.1%} of snapshots were followed by a departure."
+        f"{part['snapshots']:,} snapshots of {part['people']:,} people in {part['projects']} "
+        f"projects, with {part['departures']} departures. Base rate: {part['base_rate']:.1%}."
     )
 
 
-def details(part: dict, chosen: str) -> str:
-    warn, simple = part["warning"][chosen], part["warning"]["fewest active weeks"]
-    out = [describe(part), "", main_table(part), "", gains(part, chosen), ""]
-    out += [
-        f"**Warning time ({chosen}).** The median correct alert came "
-        f"{warn['median_days_before_90_day_rule']:.0f} days before 90 silent days would have "
-        "confirmed the departure. This is 62 to 90 by design, because only people active in the "
-        "last 28 days are scored. The harder test is an alert one snapshot earlier, before the "
-        f"last commit: {warn['flagged_a_snapshot_earlier_if_departed']:.1%} of the "
-        f"{warn['departures_with_an_earlier_snapshot']} departures that had an earlier snapshot, "
-        f"against {warn['flagged_a_snapshot_earlier_if_stayed']:.1%} of snapshots where the person "
-        f"stayed. Fewest active weeks: {simple['flagged_a_snapshot_earlier_if_departed']:.1%} "
-        f"and {simple['flagged_a_snapshot_earlier_if_stayed']:.1%}.",
-        "",
-        "| Predicted risk, five equal groups | Observed |",
-        "|---|---|",
+def gain(part: dict, name: str) -> str:
+    m = part["methods"][name]
+    return (
+        f"{name.capitalize()} minus {part['compared_with']}: average precision "
+        f"{m['average_precision_gain']:+.3f} ({span(m['average_precision_gain_95'], '+.3f')}), "
+        f"ROC AUC {m['roc_auc_gain']:+.3f} ({span(m['roc_auc_gain_95'], '+.3f')})."
+    )
+
+
+def breaks(part: dict) -> str:
+    o = part["outcomes"]
+    share = part["departed_after_90_days_but_returned_within_365"]
+    return (
+        f"**{share:.0%} of 90-day departures were breaks.** After {o['lasting'] + o['break']:.1%} "
+        f"of snapshots the person was silent for at least 90 days. {o['break']:.1%} came back "
+        f"before day 365, and {o['lasting']:.1%} did not."
+    )
+
+
+def readme(final: dict) -> str:
+    main, name = final["365"], final["chosen"]["model"]
+    alerts = final["alerts"][name]["10"]
+    return "\n\n".join(
+        [
+            breaks(final),
+            describe(main),
+            methods(main),
+            gain(main, name),
+            f"Of the {alerts['alerts']} alerts from {name}, {alerts['lasting']:.0%} were lasting "
+            f"departures, {alerts['break']:.0%} were breaks and {alerts['stayed']:.0%} stayed.",
+        ]
+    )
+
+
+def final_details(final: dict) -> list[str]:
+    name, rule = final["chosen"]["model"], final["chosen"]["rule"]
+    out = [
+        f"### New test projects, {final['first_snapshot']} to {final['last_snapshot']}",
+        f"Fitted on {final['training_snapshots']:,} development snapshots.",
+        readme(final),
+        "**The three label lengths, on the same snapshots.** Compare within a row only, because "
+        "average precision falls when departures are rarer.",
+        table(
+            ["No commits for", "Base rate", f"{name} AP", f"{rule} AP", "Gain (95%)", "ROC AUC"],
+            [
+                [
+                    f"{h} days",
+                    f"{final[h]['base_rate']:.1%}",
+                    f"{final[h]['methods'][name]['average_precision']:.3f}",
+                    f"{final[h]['methods'][rule]['average_precision']:.3f}",
+                    span(final[h]["methods"][name]["average_precision_gain_95"], "+.3f"),
+                    f"{final[h]['methods'][name]['roc_auc']:.3f}",
+                ]
+                for h in ("90", "180", "365")
+            ],
+        ),
+        "**What happened after each alert, by share of people flagged**",
+        table(
+            ["Method", "Flagged", "Alerts", "Lasting departure", "Break", "Stayed", "Recall"],
+            [
+                [
+                    m.capitalize(),
+                    f"{r}%",
+                    str(a["alerts"]),
+                    f"{a['lasting']:.1%}",
+                    f"{a['break']:.1%}",
+                    f"{a['stayed']:.1%}",
+                    f"{a['recall']:.1%}",
+                ]
+                for m in (name, rule)
+                for r in ("5", "10", "20")
+                for a in [final["alerts"][m][r]]
+            ],
+        ),
+        "**Regular contributors only** (active in at least 8 of the last 26 weeks)",
+        describe(final["regular"]),
+        methods(final["regular"]),
+        gain(final["regular"], name),
+        "**Flagged one snapshot earlier**, before the last commit",
+        table(
+            ["Method", "Before a lasting departure", "Otherwise"],
+            [
+                [m.capitalize(), f"{w['if_departed']:.1%}", f"{w['if_not']:.1%}"]
+                for m, w in final["flagged_before_leaving"].items()
+            ],
+        ),
+        f"**Calibration of {name}**, in five equal groups",
+        table(
+            ["Predicted risk", "Observed"],
+            [[f"{b['predicted']:.1%}", f"{b['observed']:.1%}"] for b in final["calibration"]],
+        ),
+        "**What followed, by weeks active in the last 26**",
+        table(
+            ["Active weeks", "People", "Lasting departure", "Break"],
+            [
+                [b["weeks"], str(b["people"]), f"{b['lasting']:.1%}", f"{b['break']:.1%}"]
+                for b in final["risk_by_activity"]
+            ],
+        ),
+        "**Where it works**",
+        table(
+            ["Group", "People", "Departures", "Base rate", "ROC AUC", "AP", "Rule AP"],
+            [
+                [
+                    g["group"],
+                    str(g["people"]),
+                    str(g["departures"]),
+                    f"{g['base_rate']:.1%}",
+                    f"{g['roc_auc']:.3f}",
+                    f"{g['average_precision']:.3f}",
+                    f"{g['average_precision_rule']:.3f}",
+                ]
+                for g in final["groups"]
+            ],
+        ),
+        "**Why logistic regression flags people**, as a difference in log-odds from the rest",
+        table(
+            ["Reason", "Difference"],
+            [[k, f"{sum(final['explanations'][f] for f in v):+.2f}"] for k, v in FAMILIES.items()],
+        ),
     ]
-    out += [f"| {b['predicted']:.1%} | {b['observed']:.1%} |" for b in part["calibration"]]
+    return out
+
+
+def development_details(development: dict, ideas: dict, discussion: dict | None) -> list[str]:
+    name = development["chosen"]["model"]
+    out = ["### Development projects, used to choose the method"]
+    for title, period in development["periods"].items():
+        main = period["365"]
+        out += [
+            f"**{title}**",
+            breaks(period),
+            describe(main),
+            methods(main),
+            gain(main, name),
+            "Boosted trees minus logistic regression, average precision: "
+            + span(period["trees_minus_logistic"]["365"], "+.3f")
+            + ".",
+            "Regular contributors: "
+            + describe(period["regular"])
+            + " "
+            + gain(period["regular"], name),
+        ]
     out += [
-        "",
-        f"| Group | People | Departure rate | {chosen.capitalize()} AP | Fewest active weeks AP |",
-        "|---|---|---|---|---|",
+        "### Ideas that did not help",
+        "Gain in average precision over the 14-input logistic regression, 95% interval by project. "
+        "An idea is kept only if both intervals are above zero.",
+        table(
+            ["Idea", *development["periods"], "Kept"],
+            [
+                [
+                    idea.capitalize(),
+                    *(span(result[p]["gain_95"], "+.3f") for p in development["periods"]),
+                    "yes" if result["kept"] else "no",
+                ]
+                for idea, result in ideas.items()
+            ],
+        ),
     ]
-    out += [
-        f"| {g['group'].capitalize()} | {g['people']} | {g['departure_rate']:.1%} "
-        f"| {g['average_precision']:.3f} | {g['average_precision_few_weeks']:.3f} |"
-        for g in part["groups"]
+    if discussion:
+        out += [
+            f"**Reviews and comments**, on {discussion['projects']} projects, with intervals by "
+            "person because there are so few projects",
+            table(
+                ["Period", "Departures", "AP before", "AP after", "Gain (95%)", "Still discussing"],
+                [
+                    [
+                        title,
+                        str(p["departures"]),
+                        f"{p['average_precision_before']:.3f}",
+                        f"{p['average_precision_after']:.3f}",
+                        span(p["average_precision_gain_95"], "+.3f"),
+                        f"{p['departures_still_discussing']:.0%}",
+                    ]
+                    for title, p in discussion["periods"].items()
+                ],
+            ),
+            "Kept: " + ("yes." if discussion["kept"] else "no.") + ' "Still discussing" is the '
+            "share of lasting departures where the person reviewed or commented in the project "
+            "during the following year.",
+        ]
+    return out
+
+
+def first_version(first: dict) -> list[str]:
+    part = first["unseen_projects"]
+    rows = [
+        [
+            name.capitalize(),
+            f"{m['roc_auc']:.3f}",
+            f"{m['average_precision']:.3f} ({span(m['average_precision_95_by_projects'])})",
+            f"{m['precision']:.1%}",
+            f"{m['recall']:.1%}",
+        ]
+        for name, m in part["methods"].items()
     ]
-    out += ["", "| Why flagged people score higher | Difference in log-odds |", "|---|---|"]
-    explained = part["explanations"]
-    out += [f"| {k} | {sum(explained[f] for f in v):+.2f} |" for k, v in FAMILIES.items()]
-    return "\n".join(out)
+    return [
+        "### Version 1: 90-day departures",
+        f"{part['snapshots']:,} snapshots of {part['people']} people in "
+        f"{part['projects']} projects that were unseen at the time, July 2024 to September 2026. "
+        f"Base rate: {part['departure_rate']:.1%}. The code is at the `90-day-version` tag.",
+        table(["Method", "ROC AUC", "Average precision (95%)", "Precision", "Recall"], rows),
+    ]
 
 
 def render() -> dict[Path, str]:
-    final = json.loads((ROOT / "results/final.json").read_text(encoding="utf-8"))
-    validation = json.loads((ROOT / "results/validation.json").read_text(encoding="utf-8"))
-    chosen, unseen = final["chosen"], final["unseen_projects"]
-    readme = "\n".join([describe(unseen), "", main_table(unseen), "", gains(unseen, chosen)])
-    results = [
-        "### Unseen projects, July 2024 to December 2026 (main result)\n",
-        details(unseen, chosen),
-        "\n### Development projects, same later period\n",
-        details(final["same_projects"], chosen),
-        "\n### Validation, January 2023 to July 2024, used to choose the model\n",
-        describe(validation) + "\n",
-        main_table(validation),
-        "\nBoosted trees minus logistic regression: "
-        + span(validation["trees_minus_logistic_95_by_projects"])
-        + ".",
-    ]
-    return {ROOT / "README.md": readme, ROOT / "docs/RESULTS.md": "\n".join(results)}
+    """Generated text for each document. The new results appear once final.json exists."""
+    has = {p.name for p in (ROOT / "results").glob("*.json")}
+    final = read("final.json") if "final.json" in has else None
+    discussion = read("discussion.json") if "discussion.json" in has else None
+    old = first_version(read("first_version/final.json"))
+    results = final_details(final) if final else []
+    results += development_details(read("development.json"), read("ideas.json"), discussion) + old
+    return {
+        ROOT / "README.md": readme(final) if final else "\n\n".join(old[1:]),
+        ROOT / "docs/RESULTS.md": "\n\n".join(results),
+    }
+
+
+def site_data() -> str:
+    final = read("final.json")
+    keys = ("chosen", "outcomes", "alerts", "risk_by_activity", "first_snapshot", "last_snapshot")
+    data = {k: final[k] for k in keys} | {
+        k: final["365"][k] for k in ("snapshots", "people", "projects", "departures", "base_rate")
+    }
+    return json.dumps(data, indent=1) + "\n"
 
 
 def main() -> int:
     stale = []
+    updates = {}
     for path, body in render().items():
-        text = path.read_text(encoding="utf-8")
-        before, rest = text.split(START)
-        updated = f"{before}{START}\n{body}\n{END}{rest.split(END)[1]}"
-        if updated != text:
+        before, rest = path.read_text(encoding="utf-8").split(START)
+        updates[path] = f"{before}{START}\n{body}\n{END}{rest.split(END)[1]}"
+    if (ROOT / "results/final.json").exists():
+        updates[ROOT / "site/data.json"] = site_data()
+    for path, text in updates.items():
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
             stale.append(path.name)
             if "--check" not in sys.argv:
-                path.write_text(updated, encoding="utf-8", newline="\n")
+                path.parent.mkdir(exist_ok=True)
+                path.write_text(text, encoding="utf-8", newline="\n")
     print("out of date:" if stale else "up to date", *stale)
     return 1 if stale and "--check" in sys.argv else 0
 

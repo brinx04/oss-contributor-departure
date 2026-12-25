@@ -17,13 +17,13 @@
       "name": "ytdl-org/youtube-dl",
       "language": "Python",
       "commit": "41b8560994f9c9a6d1591cd48e0b5d768634b100",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "apache/superset",
       "language": "Python",
       "commit": "2954eeb9fe4c6e64950569222b40a2cfda217939",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "vercel/next.js",
@@ -41,13 +41,13 @@
       "name": "twbs/bootstrap",
       "language": "JavaScript",
       "commit": "ace67b724759f376250f6ac0a64c7b386a27f86f",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "react/react",
       "language": "JavaScript",
       "commit": "a1612768da16aab57c3d22f0c9b338fb7fd6e826",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "puppeteer/puppeteer",
@@ -65,13 +65,13 @@
       "name": "ant-design/ant-design",
       "language": "TypeScript",
       "commit": "78c6616da7a8cd3985af5f9e83857b178d3f6500",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "tailwindlabs/tailwindcss",
       "language": "TypeScript",
       "commit": "f95406ebb8d9c53d377e0ebb5467c318704c93cf",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "dbeaver/dbeaver",
@@ -89,13 +89,13 @@
       "name": "spring-projects/spring-framework",
       "language": "Java",
       "commit": "3f9f16a9a94734d4782beb2ee18cce122bccc971",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "spring-projects/spring-boot",
       "language": "Java",
       "commit": "5edcfdc44e722c552b90a79c075bf1236c04bedd",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "microsoft/TypeScript",
@@ -113,13 +113,13 @@
       "name": "golang/go",
       "language": "Go",
       "commit": "3424cf214c19e4ae7eeffa97edba115858c04b10",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "gohugoio/hugo",
       "language": "Go",
       "commit": "74c421b779746060fe40f476e93c04f2d2100e5b",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "swc-project/swc",
@@ -137,13 +137,13 @@
       "name": "firecracker-microvm/firecracker",
       "language": "Rust",
       "commit": "3478dd544fcbbd55a535e573049fbfadb797b04d",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "pnpm/pnpm",
       "language": "Rust",
       "commit": "5e9f27703da168690b718ba37727538137d50ca7",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "electron/electron",
@@ -161,13 +161,13 @@
       "name": "bitcoin/bitcoin",
       "language": "C++",
       "commit": "d8c1eb7e8d3a1bc99313c4e70b36d874ce865f5f",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "microsoft/terminal",
       "language": "C++",
       "commit": "d000b62a5eda3c3082376e3bdd7b13134f4276c9",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "laravel/framework",
@@ -185,13 +185,301 @@
       "name": "composer/composer",
       "language": "PHP",
       "commit": "7d519e57e48c87bb871431940b7cd2564571fca4",
-      "role": "holdout"
+      "role": "first_test"
     },
     {
       "name": "firefly-iii/firefly-iii",
       "language": "PHP",
       "commit": "f11f8ef8fa82063dae0068c4701de3fb13b1a8f7",
-      "role": "holdout"
+      "role": "first_test"
+    },
+    {
+      "name": "ansible/ansible",
+      "language": "Python",
+      "commit": "8b4c729ef790728aac342fbdbab07a9f4d46e1e5",
+      "role": "test"
+    },
+    {
+      "name": "commaai/openpilot",
+      "language": "Python",
+      "commit": "268f4393e2750943d5f9bcd37630944f1e602de5",
+      "role": "test"
+    },
+    {
+      "name": "scrapy/scrapy",
+      "language": "Python",
+      "commit": "d2052b866c35f036d00307b80208b47ba1f9aa6f",
+      "role": "test"
+    },
+    {
+      "name": "localstack/localstack",
+      "language": "Python",
+      "commit": "8b9a79f05846835cf4dff63ab7eefdde9df83783",
+      "role": "test"
+    },
+    {
+      "name": "keras-team/keras",
+      "language": "Python",
+      "commit": "769752132143bc2601207b20941f1ac711bb9357",
+      "role": "test"
+    },
+    {
+      "name": "freqtrade/freqtrade",
+      "language": "Python",
+      "commit": "e0ccc1c9e514cd6fa7720ccc632f1160ae872e3c",
+      "role": "test"
+    },
+    {
+      "name": "mrdoob/three.js",
+      "language": "JavaScript",
+      "commit": "8447d7a023233bc00491e4e656f8d68859fee274",
+      "role": "test"
+    },
+    {
+      "name": "mui/material-ui",
+      "language": "JavaScript",
+      "commit": "ca9d230c2f7d43db21526615a1e43305a5670778",
+      "role": "test"
+    },
+    {
+      "name": "sveltejs/svelte",
+      "language": "JavaScript",
+      "commit": "283af53ae7be5822cd05c1745670c9cb15fde0f0",
+      "role": "test"
+    },
+    {
+      "name": "gorhill/uBlock",
+      "language": "JavaScript",
+      "commit": "44e9c60956c3ab280cb809f8b15515a3384f46d3",
+      "role": "test"
+    },
+    {
+      "name": "expressjs/express",
+      "language": "JavaScript",
+      "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "role": "test"
+    },
+    {
+      "name": "webpack/webpack",
+      "language": "JavaScript",
+      "commit": "405da5ec180f2196d1e13ded3e80e3455335e624",
+      "role": "test"
+    },
+    {
+      "name": "mermaid-js/mermaid",
+      "language": "TypeScript",
+      "commit": "72b5e22c62d0912957018f6e3ab676d1a4343c0a",
+      "role": "test"
+    },
+    {
+      "name": "nestjs/nest",
+      "language": "TypeScript",
+      "commit": "cc26a1d34fbf12ad74c69c011101b7c43bb973d1",
+      "role": "test"
+    },
+    {
+      "name": "Eugeny/tabby",
+      "language": "TypeScript",
+      "commit": "dc72f059410a5dd51bfd9ca40242abc9d04579ec",
+      "role": "test"
+    },
+    {
+      "name": "strapi/strapi",
+      "language": "TypeScript",
+      "commit": "cde86ea8b690429a74e996fdad7df967c090816d",
+      "role": "test"
+    },
+    {
+      "name": "apache/echarts",
+      "language": "TypeScript",
+      "commit": "7536f3bc83550fea2d4b2947bc2f3b3750af808e",
+      "role": "test"
+    },
+    {
+      "name": "meta/docusaurus",
+      "language": "TypeScript",
+      "commit": "f42dfa23cabe9be61a8e408779114bc2f424e587",
+      "role": "test"
+    },
+    {
+      "name": "ReactiveX/RxJava",
+      "language": "Java",
+      "commit": "d84f22a7c7d9323e5ec3560229b00f9d9ae0ed9b",
+      "role": "test"
+    },
+    {
+      "name": "TeamNewPipe/NewPipe",
+      "language": "Java",
+      "commit": "61c004ef6eb4313df3d9fcf4caabf572baa947a2",
+      "role": "test"
+    },
+    {
+      "name": "apache/dubbo",
+      "language": "Java",
+      "commit": "c8506d47536b77a2c640dd8c34fbae982985b4aa",
+      "role": "test"
+    },
+    {
+      "name": "keycloak/keycloak",
+      "language": "Java",
+      "commit": "fa67c6d431e032fc8e1544f922b70d22d658692d",
+      "role": "test"
+    },
+    {
+      "name": "netty/netty",
+      "language": "Java",
+      "commit": "141c7c575452745c1b90d2a319bd7c30f1447fdb",
+      "role": "test"
+    },
+    {
+      "name": "SeleniumHQ/selenium",
+      "language": "Java",
+      "commit": "f80ab4b35f0fd64f9ac5d4f0870c85b9804498b9",
+      "role": "test"
+    },
+    {
+      "name": "netdata/netdata",
+      "language": "Go",
+      "commit": "cc01b0d875114f80bb854e68bc0c6e9c11a3476d",
+      "role": "test"
+    },
+    {
+      "name": "grafana/grafana",
+      "language": "Go",
+      "commit": "88c61cd45a017ff9f31ad4a48f44d9fc1181aa5d",
+      "role": "test"
+    },
+    {
+      "name": "moby/moby",
+      "language": "Go",
+      "commit": "22d7791a35f8956878db578bd41471214982bc57",
+      "role": "test"
+    },
+    {
+      "name": "prometheus/prometheus",
+      "language": "Go",
+      "commit": "abe91c0c81c627d45b3dba0b0ac70124561fb99a",
+      "role": "test"
+    },
+    {
+      "name": "traefik/traefik",
+      "language": "Go",
+      "commit": "6ef80085a37af901e6180bd1cddc265e27c3471c",
+      "role": "test"
+    },
+    {
+      "name": "rclone/rclone",
+      "language": "Go",
+      "commit": "13afa4832ed9182d8163a114eec63fd827eee679",
+      "role": "test"
+    },
+    {
+      "name": "ankitects/anki",
+      "language": "Rust",
+      "commit": "7ae6c3d6871b598f25e00054f02267aa7138c05a",
+      "role": "test"
+    },
+    {
+      "name": "influxdata/influxdb",
+      "language": "Rust",
+      "commit": "185688a5a813016c0d26ec10abbad2ca770670ed",
+      "role": "test"
+    },
+    {
+      "name": "tree-sitter/tree-sitter",
+      "language": "Rust",
+      "commit": "b5c74b4d907e2b9b8fdc88f914d7abe9144486a1",
+      "role": "test"
+    },
+    {
+      "name": "actix/actix-web",
+      "language": "Rust",
+      "commit": "4ef39d1f2a8b6faf923697f5eed82c403a4cf7d7",
+      "role": "test"
+    },
+    {
+      "name": "uutils/coreutils",
+      "language": "Rust",
+      "commit": "9be3446824a73bf488f6a5a1aa73cb39f0f639d3",
+      "role": "test"
+    },
+    {
+      "name": "meta/flow",
+      "language": "Rust",
+      "commit": "1cfbf86b2dcade5cf744f1ae2896a89b401241f5",
+      "role": "test"
+    },
+    {
+      "name": "opencv/opencv",
+      "language": "C++",
+      "commit": "b897e0242b0bbc07b412f8bddb4598c8ec863f49",
+      "role": "test"
+    },
+    {
+      "name": "tesseract-ocr/tesseract",
+      "language": "C++",
+      "commit": "3673cd2f84cc6954256560c583523f79162a96a5",
+      "role": "test"
+    },
+    {
+      "name": "ocornut/imgui",
+      "language": "C++",
+      "commit": "00f09f0b76c9d103a3533cd7f3be396755d707ac",
+      "role": "test"
+    },
+    {
+      "name": "protocolbuffers/protobuf",
+      "language": "C++",
+      "commit": "8feca4a5935b79a0e34dc61ad9e1aeb68129c39d",
+      "role": "test"
+    },
+    {
+      "name": "nlohmann/json",
+      "language": "C++",
+      "commit": "322063822f66533bb81ef8e938fd07e5f6394917",
+      "role": "test"
+    },
+    {
+      "name": "x64dbg/x64dbg",
+      "language": "C++",
+      "commit": "85590fbac9bdfe3600355c04c9f05dc5d36d4973",
+      "role": "test"
+    },
+    {
+      "name": "matomo-org/matomo",
+      "language": "PHP",
+      "commit": "4fadb6fab3024b9330c916f958021c042416462e",
+      "role": "test"
+    },
+    {
+      "name": "WordPress/WordPress",
+      "language": "PHP",
+      "commit": "764ac6888333cdb66b86832b59f02054e9c7673c",
+      "role": "test"
+    },
+    {
+      "name": "sebastianbergmann/phpunit",
+      "language": "PHP",
+      "commit": "9312eb3c1304d978805dac14600c6dfc6eca1d9c",
+      "role": "test"
+    },
+    {
+      "name": "BookStackApp/BookStack",
+      "language": "PHP",
+      "commit": "8ed7021e8123231a3dd9cd0fd25ef99b07eaae57",
+      "role": "test"
+    },
+    {
+      "name": "bcit-ci/CodeIgniter",
+      "language": "PHP",
+      "commit": "3658d731eaabe6117298a105ffb5b9dd59e190ce",
+      "role": "test"
+    },
+    {
+      "name": "FreshRSS/FreshRSS",
+      "language": "PHP",
+      "commit": "0abfe20385b7e87eedad4198629b537ade245886",
+      "role": "test"
     }
   ]
 }

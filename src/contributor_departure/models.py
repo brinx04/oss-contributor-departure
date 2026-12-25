@@ -1,4 +1,4 @@
-"""The methods compared: two rules without training, logistic regression and boosted trees."""
+"""The methods compared: three rules without training, logistic regression and boosted trees."""
 
 import numpy as np
 import pandas as pd
@@ -7,12 +7,13 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
+from .evaluation import in_period, known_by
 from .snapshots import FEATURES
 
 RECENCY, FEW_WEEKS = "days since last commit", "fewest active weeks"
+FEW_COMMITS = "fewest commits in a year"
 LOGISTIC, TREES = "logistic regression", "boosted trees"
-METHODS = (RECENCY, FEW_WEEKS, LOGISTIC, TREES)
-CHOSEN = LOGISTIC  # by the rule in docs/decisions/004-models-and-evaluation.md
+RULES, MODELS = (RECENCY, FEW_WEEKS, FEW_COMMITS), (LOGISTIC, TREES)
 
 
 def make_model(name: str) -> Pipeline:
@@ -26,12 +27,33 @@ def make_model(name: str) -> Pipeline:
     raise ValueError(f"unknown model: {name}")
 
 
-def score(name: str, train: pd.DataFrame, table: pd.DataFrame) -> np.ndarray:
-    """Departure scores for `table` from a method fitted on `train`."""
-    if name == RECENCY:
-        return table["days_since_last"].to_numpy()
-    if name == FEW_WEEKS:
-        # Many people tie on weeks, so ties go to the longest silence (always under 100 days).
-        return (table["days_since_last"] / 100 - table["active_weeks_182"]).to_numpy()
-    model = make_model(name).fit(train[FEATURES], train["departed"])
-    return model.predict_proba(table[FEATURES])[:, 1]
+def rule_scores(table: pd.DataFrame) -> dict[str, np.ndarray]:
+    """Many people tie on weeks or commits, so ties go to the longest silence (under 100 days)."""
+    silence = table["days_since_last"] / 100
+    return {
+        RECENCY: table["days_since_last"].to_numpy(),
+        FEW_WEEKS: (silence - table["active_weeks_182"]).to_numpy(),
+        FEW_COMMITS: (silence - table["commits_364"]).to_numpy(),
+    }
+
+
+def held_out_scores(
+    name: str,
+    table: pd.DataFrame,
+    left: pd.Series,
+    start: float,
+    stop: float,
+    features: list[str] = FEATURES,
+) -> np.ndarray:
+    """Score each project's snapshots in a period with a model that never saw that project.
+
+    The model is fitted on the other projects, on outcomes that were over before the period starts.
+    Returns one score per row of the period, in table order.
+    """
+    test, train = in_period(table, start, stop), known_by(table, start)
+    scores = pd.Series(np.nan, index=table.index)
+    for project in table.loc[test, "project"].unique():
+        own = table["project"] == project
+        model = make_model(name).fit(table.loc[train & ~own, features], left[train & ~own])
+        scores[test & own] = model.predict_proba(table.loc[test & own, features])[:, 1]
+    return scores[test].to_numpy()

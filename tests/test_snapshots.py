@@ -5,9 +5,10 @@ import pytest
 from contributor_departure.history import Events
 from contributor_departure.snapshots import (
     FEATURES,
-    HORIZON,
+    LASTING,
     build_snapshots,
     build_snapshots_loop,
+    departed,
     snapshot_days,
 )
 
@@ -49,15 +50,24 @@ def test_hand_checked_snapshot(build):
     assert row["longest_gap_364"] == 70
     assert row["project_share_91"] == pytest.approx(3 / 4)
     assert row["project_people_91"] == 2
-    assert row["departed"]
+    assert row["silent_days_after"] == np.inf
 
 
-def test_departure_means_ninety_silent_days(build):
-    active = [(0, 380), (0, 387), (0, 394)]
-    t = np.array([400.0])
-    assert not build(events(*active, (0, 400)), t)["departed"].item()
-    assert not build(events(*active, (0, 400 + HORIZON - 0.1)), t)["departed"].item()
-    assert build(events(*active, (0, 400 + HORIZON)), t)["departed"].item()
+def test_silence_is_measured_to_the_next_commit(build):
+    active, t = [(0, 380), (0, 387), (0, 394)], np.array([400.0])
+
+    def silence(*later):
+        return build(events(*active, *later), t)["silent_days_after"].item()
+
+    assert silence((0, 400)) == 0
+    assert silence((0, 410), (0, 900)) == 10
+    assert silence((1, 410)) == np.inf
+
+
+def test_a_departure_starts_exactly_at_its_horizon():
+    table = pd.DataFrame({"silent_days_after": [89.9, 90.0, 364.9, 365.0, np.inf]})
+    assert departed(table, 90).tolist() == [False, True, True, True, True]
+    assert departed(table).tolist() == [False, False, False, True, True]
 
 
 def test_shifting_the_calendar_changes_nothing(build):
@@ -84,7 +94,7 @@ def test_future_commits_never_change_a_feature(build):
 
 def test_every_snapshot_has_a_fully_observed_outcome():
     days = snapshot_days(first=100, observation_end=1000)
-    assert days[-1] + HORIZON == 1000
+    assert days[-1] + LASTING == 1000
     assert days[0] >= 100
     assert set(np.diff(days)) == {28}
 

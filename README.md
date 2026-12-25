@@ -1,56 +1,47 @@
 # Contributor departure
 
-Will an active open-source contributor stop committing to a project in the next 90 days? This
+Will an active open-source contributor stop committing to a project for a year? This
 project tests how well public git history can answer that, and whether a model beats a simple rule.
 
-**Short answer:** it can be predicted better than chance and much better than "days since last
-commit". But on projects it had never seen, the model was not clearly better than a one-line rule:
-rank people by how few of the last 26 weeks they were active in.
+**A second version is being tested.** Most 90-day "departures" turned out to be breaks, so the
+outcome is changing to 365 days without a commit. The table below is version 1, with the 90-day
+outcome. See [decision 005](docs/decisions/005-a-lasting-departure.md).
 
-## Results on 16 unseen projects, July 2024 to December 2026
+## Version 1 results
 
 <!-- results:start -->
-4,621 snapshots of 558 people in 16 projects. 10.5% of snapshots were followed by a departure.
+4,621 snapshots of 558 people in 16 projects that were unseen at the time, July 2024 to September 2026. Base rate: 10.5%. The code is at the `90-day-version` tag.
 
-| Method | Average precision (95% interval) | Precision | Recall | False alarms |
-|---|---|---|---|---|
-| Days since last commit | 0.197 (0.184 to 0.231) | 23.2% | 22.0% | 7.7 |
-| Fewest active weeks | 0.356 (0.323 to 0.409) | 40.9% | 38.8% | 5.9 |
-| Logistic regression | 0.379 (0.334 to 0.455) | 45.0% | 42.7% | 5.5 |
-| Boosted trees | 0.378 (0.331 to 0.454) | 43.3% | 41.1% | 5.7 |
-
-Logistic regression minus each rule, 95% interval by project: 0.139 to 0.239 against days since last commit, and -0.008 to 0.065 against fewest active weeks.
+| Method | ROC AUC | Average precision (95%) | Precision | Recall |
+| --- | --- | --- | --- | --- |
+| Days since last commit | 0.699 | 0.197 (0.184 to 0.231) | 23.2% | 22.0% |
+| Fewest active weeks | 0.829 | 0.356 (0.323 to 0.409) | 40.9% | 38.8% |
+| Logistic regression | 0.847 | 0.379 (0.334 to 0.455) | 45.0% | 42.7% |
+| Boosted trees | 0.847 | 0.378 (0.331 to 0.454) | 43.3% | 41.1% |
 <!-- results:end -->
 
-- Every method flags the top 10% of people at each monthly (28-day) snapshot, so precision and
-  recall compare the same number of alerts. False alarms are per 100 active people per snapshot.
-- Average precision is the area under the precision-recall curve. Random guessing scores the
-  departure rate.
-- Intervals resample whole projects. The model was chosen on other projects and earlier dates, and
-  this test was run once.
-
-[docs/RESULTS.md](docs/RESULTS.md) has calibration, warning time, weak spots and timings.
+[docs/RESULTS.md](docs/RESULTS.md) has the development results for the new outcome.
 
 ## Run it
 
 You need [uv](https://docs.astral.sh/uv/) and git. The full run downloads commit history, without
-file contents, for 32 public repositories.
+file contents, for 64 public repositories.
 
 ```
 uv sync
 uv run pytest
 uv run departure collect
-uv run departure collect --role holdout
-uv run departure --results check validate
+uv run departure collect --role test
+uv run departure --results check develop
 uv run departure --results check final
 ```
 
-`check/final.json` should match `results/final.json`.
+The files in `check` should match those in `results`.
 
 ## How it works
 
 1. **Projects** are chosen by a [written rule](docs/decisions/002-project-selection.md) and fixed
-   by commit hash in `projects.json`: 16 to develop on, 16 held out.
+   by commit hash in `projects.json`: 16 to develop on and 48 to test on.
 2. **History** becomes (person number, day) events. Each commit is dated by when it
    [reached the main branch](docs/decisions/003-dates-and-identities.md), so a snapshot never sees
    work that had not been merged.

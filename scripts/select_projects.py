@@ -1,11 +1,16 @@
-"""Apply docs/decisions/002-project-selection.md and write projects.json. Needs a logged-in `gh`."""
+"""Apply docs/decisions/002-project-selection.md and add test projects to projects.json.
 
-import hashlib
+Needs a logged-in `gh`. It has been run, so running it again would add six more per language.
+The version that made the first selection is at the 90-day-version tag.
+"""
+
 import json
-import re
-import subprocess
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import quote
+
+from github import count, get
 
 LANGUAGES = ["Python", "JavaScript", "TypeScript", "Java", "Go", "Rust", "C++", "PHP"]
 SEEN = {
@@ -14,55 +19,51 @@ SEEN = {
     "home-assistant/core",
     "rust-lang/cargo",
 }
-PER_LANGUAGE = 4
+PER_LANGUAGE = 6
+PAGES = 5  # of 100 search results
 COMMITS = range(5_000, 80_001)
 MIN_TAGS = 30
 OBSERVATION_END = "2026-12-01T00:00:00Z"
 
 
-def gh(*args: str) -> str:
-    command = ["gh", "api", "-X", "GET", *args]
-    return subprocess.run(command, capture_output=True, check=True, encoding="utf-8").stdout
-
-
-def count(path: str, *args: str) -> int:
-    """Number of items an endpoint lists, read from the last page number at one item a page."""
-    response = gh("-i", path, *args, "-F", "per_page=1")
-    last = re.search(r'[?&]page=(\d+)>; rel="last"', response)
-    if last:
-        return int(last.group(1))
-    return 0 if response.rstrip().endswith("[]") else 1
-
-
-def select(language: str) -> list[dict]:
+def candidates(language: str) -> Iterator[dict]:
     query = f"language:{language} stars:>5000 created:<2018-01-01 fork:false"
-    found = json.loads(
-        gh("search/repositories", "-f", f"q={query}", "-f", "sort=stars", "-F", "per_page=100")
-    )
+    for page in range(1, PAGES + 1):
+        paging = f"&sort=stars&per_page=100&page={page}"
+        found = get(f"search/repositories?q={quote(query)}{paging}")["items"]
+        yield from found
+        if len(found) < 100:
+            return
+
+
+def select(language: str, used: set[str]) -> list[dict]:
     kept = []
-    for repo in found["items"]:
+    for repo in candidates(language):
         name, branch = repo["full_name"], repo["default_branch"]
-        if name in SEEN or count(f"repos/{name}/tags") < MIN_TAGS:
+        if name in used or count(f"repos/{name}/tags") < MIN_TAGS:
             continue
-        if count(f"repos/{name}/commits", "-f", f"sha={branch}") not in COMMITS:
+        if count(f"repos/{name}/commits?sha={quote(branch)}") not in COMMITS:
             continue
-        head = gh(f"repos/{name}/commits", "-f", f"sha={branch}", "-f", f"until={OBSERVATION_END}")
-        kept.append({"name": name, "language": language, "commit": json.loads(head)[0]["sha"]})
+        until = f"sha={quote(branch)}&until={OBSERVATION_END}&per_page=1"
+        commit = get(f"repos/{name}/commits?{until}")[0]["sha"]
+        kept.append({"name": name, "language": language, "commit": commit, "role": "test"})
         if len(kept) == PER_LANGUAGE:
             break
-    kept.sort(key=lambda p: hashlib.sha256(p["name"].encode()).hexdigest())
-    for position, project in enumerate(kept):
-        project["role"] = "development" if position < PER_LANGUAGE // 2 else "holdout"
     return kept
 
 
 def main() -> None:
+    path = Path("projects.json")
+    config = json.loads(path.read_text(encoding="utf-8"))
+    used = SEEN | {project["name"] for project in config["projects"]}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        chosen = [project for kept in pool.map(select, LANGUAGES) for project in kept]
-    for project in chosen:
-        print(project["language"], project["role"], project["name"])
-    output = {"observation_end": OBSERVATION_END, "projects": chosen}
-    Path("projects.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+        added = [p for kept in pool.map(lambda x: select(x, used), LANGUAGES) for p in kept]
+    for project in added:
+        print(project["language"], project["name"])
+    if len({p["name"] for p in added}) < 40:
+        raise SystemExit(f"only {len(added)} projects, so nothing was saved")
+    config["projects"] += added
+    path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -29,3 +29,9 @@ version's 16 holdout projects have been seen, so they are not used for fitting, 
 **Metrics.** ROC AUC, precision and lift over the base rate when the top 10% are flagged at each
 snapshot, and the gain in average precision over the best simple rule. Intervals are 95%, from 1,000
 resamples of whole projects.
+
+**Outcome on development projects, 25 Dec 2026.** Fewest commits in a year is the best simple rule.
+Boosted trees did not beat logistic regression, so logistic regression is used. None of the seven
+ideas in `scripts/try_ideas.py` passed. The model ranks people slightly better overall than the
+rule, but at the top of the list the rule was better in the second period. The final test therefore
+starts with no expectation that the model wins.
