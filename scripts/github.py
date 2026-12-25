@@ -3,6 +3,7 @@
 The token is kept in memory only. It is never printed, saved or put in an address.
 """
 
+import http.client
 import json
 import re
 import subprocess
@@ -41,12 +42,7 @@ def fetch(path: str, body: dict | None = None) -> tuple[object, str]:
                 _token = ""  # it expires after some hours, and gh renews it
             elif error.code in (404, 409, 422):
                 break
-        except (
-            urllib.error.URLError,
-            TimeoutError,
-            ConnectionError,
-            json.JSONDecodeError,
-        ) as error:
+        except (OSError, http.client.HTTPException, json.JSONDecodeError) as error:
             problem = type(error).__name__
         time.sleep(min(2**attempt, 60))
     raise RuntimeError(f"GitHub request failed: {path.split('?')[0]} ({problem})")

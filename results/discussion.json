@@ -1,0 +1,38 @@
+{
+  "projects": 4,
+  "periods": {
+    "2021-07 to 2022-12": {
+      "snapshots": 663,
+      "departures": 41,
+      "average_precision_before": 0.3157125624615758,
+      "average_precision_after": 0.3031468283811338,
+      "average_precision_gain_95": [
+        -0.07587882068741866,
+        0.05287280970869257
+      ],
+      "roc_auc_gain_95": [
+        -0.03159424321739744,
+        0.013520375726128402
+      ],
+      "departures_still_discussing": 0.2926829268292683,
+      "regular_departures": 3
+    },
+    "2023-01 to 2024-06": {
+      "snapshots": 500,
+      "departures": 48,
+      "average_precision_before": 0.35427774881431573,
+      "average_precision_after": 0.3650787403444159,
+      "average_precision_gain_95": [
+        -0.03342349060240986,
+        0.051336204981790444
+      ],
+      "roc_auc_gain_95": [
+        -0.01889512545083199,
+        0.015071200109958634
+      ],
+      "departures_still_discussing": 0.25,
+      "regular_departures": 4
+    }
+  },
+  "kept": false
+}

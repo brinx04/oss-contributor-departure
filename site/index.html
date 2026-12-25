@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contributor departure: break or goodbye?</title>
+    <meta name="description" content="How well can git history tell which open-source contributors will stop for a year? Group results only." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Break or goodbye?</h1>
+        <p class="lead" id="lead">Loading results…</p>
+        <p class="note" id="scope"></p>
+      </header>
+
+      <section aria-labelledby="alerts-title">
+        <h2 id="alerts-title">What happens after an alert</h2>
+        <p>Each month, flag the people whose activity looks most like leaving. Choose how many.</p>
+        <label class="slider" for="rate">
+          <span>Share of people flagged</span>
+          <input id="rate" type="range" min="1" max="30" step="1" value="10" />
+          <output id="rate-value" for="rate">10%</output>
+        </label>
+        <ul class="legend" id="alert-legend"></ul>
+        <div id="alert-bars"></div>
+        <p class="note" id="alert-note" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="activity-title">
+        <h2 id="activity-title">Risk falls quickly with regular activity</h2>
+        <p>Share of monthly snapshots followed by a break or a lasting departure.</p>
+        <ul class="legend" id="activity-legend"></ul>
+        <div id="activity-bars"></div>
+        <p class="axis-note">Weeks with a commit, out of the last 26</p>
+      </section>
+
+      <section aria-labelledby="meaning-title">
+        <h2 id="meaning-title">What the words mean</h2>
+        <dl>
+          <dt>Lasting departure</dt>
+          <dd>No commits to the project for at least 365 days. Some people return even later.</dd>
+          <dt>Break</dt>
+          <dd>At least 90 silent days, then a commit before day 365.</dd>
+          <dt>Stayed</dt>
+          <dd>A commit within 90 days.</dd>
+        </dl>
+        <p>
+          These are group results. No person or project is shown or scored here. Do not use this to
+          judge anyone: most alerts are wrong, and stopping is not a failure.
+        </p>
+        <p><a href="https://github.com/brinx04/oss-contributor-departure">Code, method and limits on GitHub</a></p>
+      </section>
+    </main>
+    <div id="tooltip" role="status" hidden></div>
+  </body>
+</html>

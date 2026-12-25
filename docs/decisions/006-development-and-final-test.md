@@ -35,3 +35,9 @@ Boosted trees did not beat logistic regression, so logistic regression is used. 
 ideas in `scripts/try_ideas.py` passed. The model ranks people slightly better overall than the
 rule, but at the top of the list the rule was better in the second period. The final test therefore
 starts with no expectation that the model wins.
+
+**Outcome of the review and comment trial.** The interval for the gain included zero in both
+periods, so collection stopped at four projects and these inputs are not used.
+
+**Order of events for the final test.** The report code was committed and pushed, then the 48
+projects were downloaded, then the code was merged, then they were scored once.
