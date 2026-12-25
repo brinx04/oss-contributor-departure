@@ -24,6 +24,7 @@ def workspace(tmp_path, monkeypatch):
     config = {"observation_end": "2026-12-01T00:00:00Z", "projects": projects}
     (tmp_path / "projects.json").write_text(json.dumps(config))
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("contributor_departure.evaluation.SAMPLES", 25)
 
     def run(command):
         monkeypatch.setattr(sys, "argv", ["departure", command])

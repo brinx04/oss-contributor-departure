@@ -10,6 +10,7 @@ from .snapshots import HORIZON
 
 ALERT_RATE = 0.10
 TOO_GOOD = 0.97
+SAMPLES = 1000
 
 
 def split_by_time(table: pd.DataFrame, train_end: float, validation_end: float) -> pd.Series:
@@ -45,7 +46,7 @@ def point_metrics(table: pd.DataFrame, score: np.ndarray) -> dict[str, float]:
 
 
 def bootstrap(
-    table: pd.DataFrame, scores: dict[str, np.ndarray], cluster: pd.Series, samples: int = 1000
+    table: pd.DataFrame, scores: dict[str, np.ndarray], cluster: pd.Series, samples: int | None = None
 ) -> pd.DataFrame:
     """Average precision and alert precision/recall for each method, resampling whole clusters.
 
@@ -56,7 +57,7 @@ def bootstrap(
     departed = table["departed"].to_numpy()
     flags = {name: flag_top(table, score) for name, score in scores.items()}
     results = []
-    for _ in range(samples):
+    for _ in range(samples or SAMPLES):
         pick = np.concatenate([rows[i] for i in rng.integers(0, len(rows), len(rows))])
         truth, row = departed[pick], {}
         for name, score in scores.items():
