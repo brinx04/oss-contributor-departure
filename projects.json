@@ -1,0 +1,197 @@
+{
+  "observation_end": "2026-12-01T00:00:00Z",
+  "projects": [
+    {
+      "name": "ytdl-org/youtube-dl",
+      "language": "Python",
+      "commit": "41b8560994f9c9a6d1591cd48e0b5d768634b100",
+      "role": "development"
+    },
+    {
+      "name": "3b1b/manim",
+      "language": "Python",
+      "commit": "fafa083a4fb274bba9cabde0b6e2f50ba6da0622",
+      "role": "development"
+    },
+    {
+      "name": "public-apis/public-apis",
+      "language": "Python",
+      "commit": "c0741066451b842e6974e4c91d80171862366b27",
+      "role": "holdout"
+    },
+    {
+      "name": "EbookFoundation/free-programming-books",
+      "language": "Python",
+      "commit": "2c2af89798f835f9e7564b62365b2747358dcdc1",
+      "role": "holdout"
+    },
+    {
+      "name": "vercel/next.js",
+      "language": "JavaScript",
+      "commit": "d648450dfe857c3359d5c85e22030fbd54d7a5c0",
+      "role": "development"
+    },
+    {
+      "name": "twbs/bootstrap",
+      "language": "JavaScript",
+      "commit": "ace67b724759f376250f6ac0a64c7b386a27f86f",
+      "role": "development"
+    },
+    {
+      "name": "Chalarangelo/30-seconds-of-code",
+      "language": "JavaScript",
+      "commit": "bd756f8b2283a38560efe83cb30af38324d4e9e9",
+      "role": "holdout"
+    },
+    {
+      "name": "react/react",
+      "language": "JavaScript",
+      "commit": "a1612768da16aab57c3d22f0c9b338fb7fd6e826",
+      "role": "holdout"
+    },
+    {
+      "name": "angular/angular",
+      "language": "TypeScript",
+      "commit": "63fa515ec74cb3690c2c48587d627c0c3120d0f0",
+      "role": "development"
+    },
+    {
+      "name": "ant-design/ant-design",
+      "language": "TypeScript",
+      "commit": "78c6616da7a8cd3985af5f9e83857b178d3f6500",
+      "role": "development"
+    },
+    {
+      "name": "freeCodeCamp/freeCodeCamp",
+      "language": "TypeScript",
+      "commit": "29e6f4371c30cf28548c1ef2f7cbdd25e57674e0",
+      "role": "holdout"
+    },
+    {
+      "name": "nilbuild/developer-roadmap",
+      "language": "TypeScript",
+      "commit": "565bec7aad85670080595acf41837442e1426c9c",
+      "role": "holdout"
+    },
+    {
+      "name": "dbeaver/dbeaver",
+      "language": "Java",
+      "commit": "1e42359b9badcbdd375d0f09eb355e653d733086",
+      "role": "development"
+    },
+    {
+      "name": "google/guava",
+      "language": "Java",
+      "commit": "6f0d4c17aff795124cbd9646f58afbd203c432e2",
+      "role": "development"
+    },
+    {
+      "name": "spring-projects/spring-framework",
+      "language": "Java",
+      "commit": "3f9f16a9a94734d4782beb2ee18cce122bccc971",
+      "role": "holdout"
+    },
+    {
+      "name": "spring-projects/spring-boot",
+      "language": "Java",
+      "commit": "5edcfdc44e722c552b90a79c075bf1236c04bedd",
+      "role": "holdout"
+    },
+    {
+      "name": "microsoft/TypeScript",
+      "language": "Go",
+      "commit": "0fe802e5606c297c031c92a3f20b4f4499a84b48",
+      "role": "development"
+    },
+    {
+      "name": "syncthing/syncthing",
+      "language": "Go",
+      "commit": "76540b6d21c800b81bfd464459ee464b986a3bf3",
+      "role": "development"
+    },
+    {
+      "name": "golang/go",
+      "language": "Go",
+      "commit": "3424cf214c19e4ae7eeffa97edba115858c04b10",
+      "role": "holdout"
+    },
+    {
+      "name": "avelino/awesome-go",
+      "language": "Go",
+      "commit": "41e42063c4db742de58914a67020a5b796de8f58",
+      "role": "holdout"
+    },
+    {
+      "name": "firecracker-microvm/firecracker",
+      "language": "Rust",
+      "commit": "3478dd544fcbbd55a535e573049fbfadb797b04d",
+      "role": "development"
+    },
+    {
+      "name": "pnpm/pnpm",
+      "language": "Rust",
+      "commit": "5e9f27703da168690b718ba37727538137d50ca7",
+      "role": "development"
+    },
+    {
+      "name": "rust-unofficial/awesome-rust",
+      "language": "Rust",
+      "commit": "447c48b3d64bc1c6829b1f7de42742eef9ccb23f",
+      "role": "holdout"
+    },
+    {
+      "name": "servo/servo",
+      "language": "Rust",
+      "commit": "4078b50c7f0202b553d9a8fc03686fc7dac5f556",
+      "role": "holdout"
+    },
+    {
+      "name": "electron/electron",
+      "language": "C++",
+      "commit": "38b526c84ab96e96c25fc91a4f1e570f48a2c44d",
+      "role": "development"
+    },
+    {
+      "name": "react/react-native",
+      "language": "C++",
+      "commit": "19c49e354fd07023f88895d7e6cf58ca6bbc21c1",
+      "role": "development"
+    },
+    {
+      "name": "bitcoin/bitcoin",
+      "language": "C++",
+      "commit": "d8c1eb7e8d3a1bc99313c4e70b36d874ce865f5f",
+      "role": "holdout"
+    },
+    {
+      "name": "microsoft/terminal",
+      "language": "C++",
+      "commit": "d000b62a5eda3c3082376e3bdd7b13134f4276c9",
+      "role": "holdout"
+    },
+    {
+      "name": "laravel/framework",
+      "language": "PHP",
+      "commit": "c0420dac52e060442703461c91c55b245d0ff4dd",
+      "role": "development"
+    },
+    {
+      "name": "danielmiessler/SecLists",
+      "language": "PHP",
+      "commit": "fb1b90a8ca111e6936027c777edf25624d3e03a9",
+      "role": "development"
+    },
+    {
+      "name": "composer/composer",
+      "language": "PHP",
+      "commit": "7d519e57e48c87bb871431940b7cd2564571fca4",
+      "role": "holdout"
+    },
+    {
+      "name": "firefly-iii/firefly-iii",
+      "language": "PHP",
+      "commit": "f11f8ef8fa82063dae0068c4701de3fb13b1a8f7",
+      "role": "holdout"
+    }
+  ]
+}
