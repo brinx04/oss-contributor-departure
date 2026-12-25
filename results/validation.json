@@ -1,0 +1,206 @@
+{
+  "training_snapshots": 19618,
+  "leak_guard_roc_auc": 0.8127003294462427,
+  "snapshots": 3115,
+  "people": 569,
+  "projects": 16,
+  "departure_rate": 0.14670947030497591,
+  "methods": {
+    "days since last commit": {
+      "average_precision": 0.258097801240436,
+      "roc_auc": 0.6806309510284794,
+      "alert_rate": 0.10048154093097914,
+      "precision": 0.3258785942492013,
+      "recall": 0.22319474835886213,
+      "false_alarms_per_100_people_per_snapshot": 6.773675762439807,
+      "average_precision_95_by_projects": [
+        0.21403216900270192,
+        0.31588535983631116
+      ],
+      "precision_95_by_projects": [
+        0.25,
+        0.4097269144144144
+      ],
+      "recall_95_by_projects": [
+        0.17479629829484136,
+        0.2838505500274417
+      ],
+      "gain_over_recency_95_by_projects": [
+        0.0,
+        0.0
+      ],
+      "gain_over_few_weeks_95_by_projects": [
+        -0.17008443556799507,
+        -0.07822289585399922
+      ],
+      "average_precision_95_by_people": [
+        0.2273137130167478,
+        0.2968404439428146
+      ],
+      "precision_95_by_people": [
+        0.2766362275449102,
+        0.37880094043887147
+      ],
+      "recall_95_by_people": [
+        0.18643875192604006,
+        0.2622647107063262
+      ],
+      "gain_over_recency_95_by_people": [
+        0.0,
+        0.0
+      ],
+      "gain_over_few_weeks_95_by_people": [
+        -0.16249705305510556,
+        -0.08847570753071886
+      ]
+    },
+    "fewest active weeks": {
+      "average_precision": 0.3835885614325148,
+      "roc_auc": 0.822348782339101,
+      "alert_rate": 0.10048154093097914,
+      "precision": 0.4217252396166134,
+      "recall": 0.2888402625820569,
+      "false_alarms_per_100_people_per_snapshot": 5.810593900481541,
+      "average_precision_95_by_projects": [
+        0.3432899145998924,
+        0.44198614623768007
+      ],
+      "precision_95_by_projects": [
+        0.36763729828214475,
+        0.47275119617224876
+      ],
+      "recall_95_by_projects": [
+        0.25181598062953997,
+        0.32531087653365753
+      ],
+      "gain_over_recency_95_by_projects": [
+        0.0782228958539992,
+        0.17008443556799507
+      ],
+      "gain_over_few_weeks_95_by_projects": [
+        0.0,
+        0.0
+      ],
+      "average_precision_95_by_people": [
+        0.3435769565989196,
+        0.4314113001083309
+      ],
+      "precision_95_by_people": [
+        0.3718638392857143,
+        0.4754503852169379
+      ],
+      "recall_95_by_people": [
+        0.24822083959593136,
+        0.33198382226056944
+      ],
+      "gain_over_recency_95_by_people": [
+        0.08847570753071884,
+        0.16249705305510556
+      ],
+      "gain_over_few_weeks_95_by_people": [
+        0.0,
+        0.0
+      ]
+    },
+    "logistic regression": {
+      "average_precision": 0.43812499577320607,
+      "roc_auc": 0.8415032114766866,
+      "alert_rate": 0.10048154093097914,
+      "precision": 0.45686900958466453,
+      "recall": 0.31291028446389496,
+      "false_alarms_per_100_people_per_snapshot": 5.457463884430177,
+      "average_precision_95_by_projects": [
+        0.39846924423071994,
+        0.483556503767283
+      ],
+      "precision_95_by_projects": [
+        0.426535691979867,
+        0.49785792452507566
+      ],
+      "recall_95_by_projects": [
+        0.2777626811594203,
+        0.3488504562849573
+      ],
+      "gain_over_recency_95_by_projects": [
+        0.14981370923413473,
+        0.2105841272294456
+      ],
+      "gain_over_few_weeks_95_by_projects": [
+        0.022042474660783927,
+        0.09079536864637273
+      ],
+      "average_precision_95_by_people": [
+        0.3920552616546925,
+        0.4815760035881702
+      ],
+      "precision_95_by_people": [
+        0.4012583248615117,
+        0.5086262886597938
+      ],
+      "recall_95_by_people": [
+        0.27113949170684576,
+        0.35699232883594434
+      ],
+      "gain_over_recency_95_by_people": [
+        0.13921805628837436,
+        0.22075211442273288
+      ],
+      "gain_over_few_weeks_95_by_people": [
+        0.024044129565671712,
+        0.08330727937216206
+      ]
+    },
+    "boosted trees": {
+      "average_precision": 0.42678954767043653,
+      "roc_auc": 0.8413356812265685,
+      "alert_rate": 0.10048154093097914,
+      "precision": 0.46006389776357826,
+      "recall": 0.3150984682713348,
+      "false_alarms_per_100_people_per_snapshot": 5.425361155698234,
+      "average_precision_95_by_projects": [
+        0.3838453208300848,
+        0.48889886273155847
+      ],
+      "precision_95_by_projects": [
+        0.4149325324069607,
+        0.5150739130434783
+      ],
+      "recall_95_by_projects": [
+        0.2819313525575669,
+        0.34751812804121746
+      ],
+      "gain_over_recency_95_by_projects": [
+        0.13575021661099318,
+        0.2093432378886874
+      ],
+      "gain_over_few_weeks_95_by_projects": [
+        0.010133513562285316,
+        0.08489451831405095
+      ],
+      "average_precision_95_by_people": [
+        0.3859047866291411,
+        0.46989313573829655
+      ],
+      "precision_95_by_people": [
+        0.4092294955846936,
+        0.5140231138889707
+      ],
+      "recall_95_by_people": [
+        0.27184892265537425,
+        0.35914298368642505
+      ],
+      "gain_over_recency_95_by_people": [
+        0.12605413447479497,
+        0.21171102200627614
+      ],
+      "gain_over_few_weeks_95_by_people": [
+        0.015133529933729606,
+        0.07078472260529144
+      ]
+    }
+  },
+  "trees_minus_logistic_95_by_projects": [
+    -0.02319184795263913,
+    0.010761552605151985
+  ]
+}

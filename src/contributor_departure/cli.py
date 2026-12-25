@@ -16,7 +16,8 @@ from .evaluation import (
     split_by_time,
 )
 from .history import collect, load_events, load_projects
-from .models import LOGISTIC, RECENCY, TREES, score
+from .models import CHOSEN, FEW_WEEKS, LOGISTIC, METHODS, RECENCY, TREES, make_model, score
+from .reporting import calibration, group_explanations, group_scores, warning_times
 from .snapshots import FEATURES, build_snapshots, snapshot_days
 
 TRAIN_END, VALIDATION_END = "2023-01-01", "2024-07-01"
@@ -60,6 +61,8 @@ def compare(table: pd.DataFrame, scores: dict[str, np.ndarray]) -> dict:
                 entry[f"{metric}_95_by_{unit}"] = interval(drawn[name][metric])
             gain = drawn[name]["average_precision"] - drawn[RECENCY]["average_precision"]
             entry[f"gain_over_recency_95_by_{unit}"] = interval(gain)
+            gain = drawn[name]["average_precision"] - drawn[FEW_WEEKS]["average_precision"]
+            entry[f"gain_over_few_weeks_95_by_{unit}"] = interval(gain)
         report["methods"][name] = entry
     if {LOGISTIC, TREES} <= scores.keys():
         drawn = samples["projects"]
@@ -79,9 +82,31 @@ def validate(args: argparse.Namespace) -> None:
     train = table[table["period"] == "train"]
     held = table[table["period"] == "validation"].reset_index(drop=True)
     guard = refuse_recoverable_label(train[FEATURES], train["departed"])
-    scores = {name: score(name, train, held) for name in (RECENCY, LOGISTIC, TREES)}
+    scores = {name: score(name, train, held) for name in METHODS}
     report = {"training_snapshots": len(train), "leak_guard_roc_auc": float(guard)}
     save(report | compare(held, scores), args.results / "validation.json")
+
+
+def final(args: argparse.Namespace) -> None:
+    """Score the test period once. The holdout stops being a fair test if this is used to tune."""
+    target = args.results / "final.json"
+    if target.exists():
+        raise SystemExit(f"{target} exists. The final evaluation is meant to run once.")
+    development = load_table(args.projects, "development", args.cache)
+    holdout = load_table(args.projects, "holdout", args.cache)
+    fit_on = development[development["period"].isin(["train", "validation"])]
+    model = make_model(CHOSEN).fit(fit_on[FEATURES], fit_on["departed"])
+    report = {"chosen": CHOSEN, "training_snapshots": len(fit_on)}
+    for title, table in (("unseen_projects", holdout), ("same_projects", development)):
+        test = table[table["period"] == "test"].reset_index(drop=True)
+        scores = {name: score(name, fit_on, test) for name in METHODS}
+        report[title] = compare(test, scores) | {
+            "warning": {name: warning_times(test, values) for name, values in scores.items()},
+            "calibration": calibration(test, scores[CHOSEN]),
+            "groups": group_scores(test, scores[CHOSEN], scores[FEW_WEEKS]),
+            "explanations": group_explanations(model, test, scores[CHOSEN]),
+        }
+    save(report, target)
 
 
 def main() -> None:
@@ -93,6 +118,7 @@ def main() -> None:
     download = commands.add_parser("collect", help="download histories and save anonymous events")
     download.add_argument("--role", choices=["development", "holdout"], default="development")
     commands.add_parser("validate", help="compare methods on development projects, 2023 to 2024")
+    commands.add_parser("final", help="score the holdout projects and test period, once")
     args = parser.parse_args()
 
     if args.command == "collect":
@@ -102,6 +128,8 @@ def main() -> None:
                 print(line, flush=True)
     elif args.command == "validate":
         validate(args)
+    elif args.command == "final":
+        final(args)
 
 
 if __name__ == "__main__":
