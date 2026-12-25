@@ -145,3 +145,6 @@ Logistic regression minus each rule, 95% interval by project: 0.136 to 0.218 aga
 
 Boosted trees minus logistic regression: -0.023 to 0.011.
 <!-- results:end -->
+
+**Repeatability.** A fresh clone following only the README, on the same machine and day, downloaded
+the histories again and produced identical `validation.json` and `final.json` files.
