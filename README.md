@@ -8,6 +8,8 @@ projects the model had never seen, it ranked people clearly better than the best
 "fewest commits in the last year", but the gain is modest. In one of two earlier development
 periods the rule did better on average precision.
 
+**[Explore the results on the live page](https://oss-contributor-departure-site.vercel.app)**, with a slider for how many people to flag.
+
 ## Results on new projects
 
 <!-- results:start -->
@@ -37,7 +39,7 @@ Of the 780 alerts from logistic regression, 27% were lasting departures, 15% wer
   of the 48 had nobody active enough to score.
 
 [docs/RESULTS.md](docs/RESULTS.md) has 90 and 180 days, regular contributors, calibration, weak
-spots, and the ideas that did not help. `site/` is a small page for exploring the alert rate.
+spots, and the ideas that did not help. The live page's code is in `site/`.
 
 ## Run it
 
