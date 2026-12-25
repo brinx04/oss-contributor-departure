@@ -1,9 +1,8 @@
-import sys
-from pathlib import Path
-
+import audit_v1
 import numpy as np
 import pandas as pd
 import pytest
+from test_snapshots import random_events
 
 from contributor_departure.evaluation import (
     bootstrap,
@@ -15,12 +14,6 @@ from contributor_departure.evaluation import (
 from contributor_departure.history import Events
 from contributor_departure.models import LOGISTIC, RECENCY, TREES, score
 from contributor_departure.snapshots import FEATURES, build_snapshots
-
-sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
-import audit_v1
-
-sys.path.insert(0, str(Path(__file__).parent))
-from test_snapshots import random_events
 
 
 @pytest.fixture(scope="module")

@@ -23,3 +23,10 @@ snapshot, which gives every method the same number of alerts.
 
 **Intervals.** 1,000 bootstrap samples of whole projects, because people in a project share its
 fate. Resampling people is reported too, and is expected to look more certain than it should.
+
+**Outcome on validation, 25 Dec 2026.** Boosted trees minus logistic regression: 95% interval
+-0.023 to 0.011. Logistic regression is used.
+
+**Added before the holdout was opened.** "Fewest active weeks in the last 26" joins as a second
+rule without training, because recency alone is a weak opponent when everyone was active in the
+last 28 days. All final report calculations were also written and committed before that point.

@@ -1,10 +1,5 @@
 """The reasons the first version was withdrawn, kept as executable evidence."""
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
-
 import audit_v1
 
 
