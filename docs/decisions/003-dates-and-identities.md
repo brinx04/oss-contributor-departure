@@ -15,3 +15,4 @@ event files stay in the untracked `cache/` folder and are not published.
 
 **Automation.** Accounts whose name or email matches known bot and AI agent patterns are dropped.
 AI-written commits under a person's own name cannot be detected and remain.
+How common this is: [adoption of coding agents on GitHub](https://arxiv.org/html/2601.18341v1).

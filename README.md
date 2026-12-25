@@ -82,7 +82,9 @@ uv run departure --results check final
 This repository was called Silent Burnout Detector. The first version simulated developers and
 labelled them with rules on the same columns its models used, so its scores were meaningless and
 are withdrawn. `uv run python scripts/audit_v1.py` proves it from the
-[`v1-rule-labels`](https://github.com/brinx04/silent-burnout-detector/tree/v1-rule-labels) tag.
+[`v1-rule-labels`](https://github.com/brinx04/oss-contributor-departure/tree/v1-rule-labels) tag.
+The faults and the reasons for the change are in
+[docs/decisions/000-why-v1-was-replaced.md](docs/decisions/000-why-v1-was-replaced.md).
 
 ## Licence
 
